@@ -6,6 +6,7 @@ Read this file first; then open only what the task needs.
 |---|---|
 | Current task, owner, branch, next action | [CURRENT.md](CURRENT.md) |
 | Selected AI/model and installed adapter | [AI.md](AI.md) |
+| Local tools, package manager and run commands | [ENVIRONMENT.md](ENVIRONMENT.md) |
 | Product goals, users, scale, constraints | [PROJECT.md](PROJECT.md) |
 | Existing code map and stack | [CODEBASE.md](CODEBASE.md) |
 | Architecture and data/API boundaries | [ARCHITECTURE.md](ARCHITECTURE.md) |

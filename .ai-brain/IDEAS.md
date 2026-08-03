@@ -9,6 +9,8 @@ Preserve the history of product and technical proposals without silently turning
 | 2026-08-03 | User | Read large existing codebases once and resume from compact Markdown | Major token savings and faster cross-session continuation | A summary can become stale or omit behavior | Use bounded high-signal sampling, fingerprints and progressive verification | accepted |
 | 2026-08-03 | User | Ask the active AI/model after `1` and install only its adapter | Avoid irrelevant skill files and use each AI's native strengths | Provider capabilities differ and switching can overwrite edits | Selective configure command; preserve edited files; record capability in AI.md | accepted |
 | 2026-08-03 | User | Persist every out-of-plan request through feature completion without touching unrelated memory | Accurate resumable history with low token overhead | Duplicate/stale notes if every file is rewritten | Delta-only routing to IDEAS, plan, one feature log and CURRENT | accepted |
+| 2026-08-03 | User | Let AI set up the optimal environment and dependencies for beginners | Faster time-to-working-site with fewer setup errors and tokens | Tool bloat, unsafe packages or Docker overhead | Inspect first; project-local installs; evidence-based native/Docker choice; verify every stage | accepted |
+| 2026-08-03 | User | Prioritize powerful smooth UX and prevent key/log leaks | Better retention and safer production operation | Heavy visuals can cause jank; excessive logs can expose data | Performance budgets, low-end/slow-network tests and allowlisted redacted logging | accepted |
 
 ## Idea policy
 

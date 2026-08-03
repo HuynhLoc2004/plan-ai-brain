@@ -13,6 +13,14 @@ description: Initialize, inspect, plan, resume, implement, test, secure, documen
 4. Run `npx plan-ai-brain doctor`. Run `sync` only when the code map is stale or structure changed.
 5. Confirm contributor, role, feature and branch. Avoid repeating questions already answered in memory.
 
+## Set up the environment
+
+Read ENVIRONMENT only when setup, install, run, test, build or deploy tooling is relevant. Detect the existing runtime, version files, manifests, lockfile and required services before proposing changes. Reuse the established package manager; for a new project choose the smallest maintained stack that meets confirmed needs.
+
+For a beginner, perform safe project-local setup commands when authorized, explain only the outcome and next command in plain language, and verify install → start → smoke test. Install dependencies through the project's CLI/package manager and commit the lockfile. Check maintenance, license, vulnerabilities, bundle/runtime cost and duplication before adding a library.
+
+Use native tooling for a simple single-service app when fastest. Use Docker/devcontainer when multiple services, native dependencies, reproducibility, CI parity or onboarding benefit outweigh startup/resource cost. Record the decision and exact run/test commands in ENVIRONMENT. Do not install Docker or system-wide tools silently.
+
 ## Discover adaptively
 
 For an existing project, start from `CODEBASE.md`, manifests, routes and the narrowest relevant sources. Record verified architecture and flows; label inference. Do not scan the whole repository by default.
@@ -45,12 +53,14 @@ Commit the brain memory with source. Use `develop` as the integration base, crea
 ## Apply engineering guardrails
 
 - Keep secrets out of prompts, Markdown, Git, logs and client bundles. Use environment validation and a secret manager.
+- Redact credentials, authorization/cookie headers, tokens, passwords and sensitive user data from logs and errors. Never dump environment variables or request bodies by default; no private key belongs in a browser bundle.
 - Make authorization server-side and deny by default. Validate inputs, bind database parameters, encode outputs, rate-limit abuse paths, sign and deduplicate webhooks.
 - Keep admin-managed business content dynamic through authenticated APIs and validated data models. Do not turn every constant into a database record.
 - Add cache, queues, search, realtime, payments or distributed infrastructure only when requirements justify them; record cost, failure modes and invalidation/rollback.
 - For growth, define measurable thresholds and a simple first design. Propose indexing, CDN/cache, queues, partitioning, search or realtime only when the expected load shape warrants them.
 - Propose payments only when paid value is credible. Clarify country/currency, pricing model, refunds, tax/compliance, webhooks and provider trade-offs before implementation.
 - Design a distinctive responsive visual system suited to the product. Use immersive/3D/motion only when it improves comprehension and retains accessible, reduced-motion, low-end fallbacks.
+- Set measurable JavaScript/asset/Core Web Vitals/interaction budgets. Lazy-load heavy UI, split by route/feature, optimize media, cancel stale requests and verify on slow networks and representative low-end devices.
 - Never claim “secure,” “scalable,” or “tested” without evidence and stated limits.
 
 ## Load detailed guidance selectively

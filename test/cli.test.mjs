@@ -31,6 +31,10 @@ test('initializes and indexes an existing project without indexing secrets', asy
   assert.equal(await fileExists(path.join(root,'.agents','skills','project-brain','SKILL.md')), false);
   assert.equal(await fileExists(path.join(root,'CLAUDE.md')), false);
   assert.match(await fs.readFile(path.join(root,'.ai-brain','AI.md'),'utf8'), /Provider: TBD/);
+  const environment = await fs.readFile(path.join(root,'.ai-brain','ENVIRONMENT.md'),'utf8');
+  assert.match(environment, /Docker\/devcontainer when reproducibility/);
+  assert.match(environment, /install → start → smoke test/);
+  assert.match(environment, /license, release health, vulnerabilities/);
   assert.match(await fs.readFile(path.join(root,'AGENTS.md'),'utf8'), /message is exactly `1`/);
   assert.match(await fs.readFile(path.join(root,'.ai-brain','IDEAS.md'),'utf8'), /acquisition\/retention loop/);
   assert.match(await fs.readFile(path.join(root,'.ai-brain','GIT.md'),'utf8'), /release PR.*develop/s);

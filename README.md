@@ -25,6 +25,8 @@ Then tell the coding agent: `Read AGENTS.md and start/resume the project brain.`
 
 Commands: `init`, `sync`, `status`, `doctor`. AI Brain files are committed with source so every plan, decision, test result and handoff travels with the project. The default flow is work branch → `develop` → gated release PR → `main`.
 
+For beginners, the selected AI inspects the project and machine, recommends one setup, installs required project-local dependencies when authorized, and verifies install/start/smoke-test commands. Docker is recommended only when it improves reproducibility or multi-service development; environment decisions are saved in `.ai-brain/ENVIRONMENT.md`.
+
 Set `PLAN_AI_NO_AUTO_INIT=1` before installation to disable postinstall bootstrap.
 
 This tool supplies process guardrails, not a security guarantee. Keep secrets in a real secret manager and retain human review for production changes.
