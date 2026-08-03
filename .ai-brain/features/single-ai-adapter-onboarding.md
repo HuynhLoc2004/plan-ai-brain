@@ -44,3 +44,4 @@ Provider/model labels are project metadata only. Configuration performs local fi
 ## Work log
 
 - 2026-08-03: Implemented provider/model onboarding, selective adapters and delta-only memory rules. Tests: 3/3 pass including adapter isolation/switching; syntax check pass.
+- 2026-08-03: Pack check and doctor passed. Committed implementation as `d040797` (`feat: configure one AI adapter on activation`). Push/PR awaits a configured remote.
