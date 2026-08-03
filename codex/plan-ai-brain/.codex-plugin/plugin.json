@@ -1,0 +1,22 @@
+{
+  "name": "plan-ai-brain",
+  "version": "0.1.0",
+  "description": "Token-efficient web project memory, planning, delivery and governance",
+  "author": { "name": "Plan AI Brain contributors" },
+  "license": "MIT",
+  "keywords": ["planning", "project-memory", "web-development"],
+  "skills": "./skills/",
+  "interface": {
+    "displayName": "Plan AI Brain",
+    "shortDescription": "Persistent planning memory for web projects",
+    "longDescription": "Initialize or resume web projects using compact local memory, feature ownership, quality gates and progressive source discovery.",
+    "developerName": "Plan AI Brain contributors",
+    "category": "Developer Tools",
+    "capabilities": ["Interactive", "Write"],
+    "defaultPrompt": [
+      "Initialize this project brain and propose the next step.",
+      "Resume the active feature from project memory.",
+      "Sync the code map and check delivery readiness."
+    ]
+  }
+}

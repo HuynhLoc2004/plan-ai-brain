@@ -1,0 +1,6 @@
+interface:
+  display_name: "Project Brain"
+  short_description: "Token-efficient memory and planning for web projects"
+  default_prompt: "Use $project-brain to initialize or continue this web project from its saved plan."
+policy:
+  allow_implicit_invocation: true

@@ -1,0 +1,53 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import fs from 'node:fs/promises';
+import os from 'node:os';
+import path from 'node:path';
+import { spawnSync } from 'node:child_process';
+
+const cli = path.resolve('bin/plan-ai.mjs');
+
+test('initializes and indexes an existing project without indexing secrets', async (t) => {
+  const root = await fs.mkdtemp(path.join(os.tmpdir(), 'plan-ai-'));
+  t.after(() => fs.rm(root, { recursive: true, force: true }));
+  await fs.mkdir(path.join(root, 'src', 'pages'), { recursive: true });
+  await fs.writeFile(path.join(root, 'src', 'pages', 'home.tsx'), 'export default function Home() {}');
+  await fs.writeFile(path.join(root, '.env'), 'SECRET=never-index');
+  await fs.writeFile(path.join(root, 'package.json'), JSON.stringify({ name: 'fixture', scripts: { test: 'node --test' }, dependencies: { react: '1.0.0' } }));
+
+  const init = spawnSync(process.execPath, [cli, 'init', '--root', root, '--yes', '--name', 'Loc', '--role', 'developer'], { encoding: 'utf8' });
+  assert.equal(init.status, 0, init.stderr);
+  const map = await fs.readFile(path.join(root, '.ai-brain', 'CODEBASE.md'), 'utf8');
+  assert.match(map, /existing project/);
+  assert.match(map, /src\/pages\/home\.tsx/);
+  assert.doesNotMatch(map, /\.env|never-index/);
+  assert.match(await fs.readFile(path.join(root,'.ai-brain','CURRENT.md'),'utf8'), /Contributor: Loc/);
+  assert.match(await fs.readFile(path.join(root,'.agents','skills','project-brain','SKILL.md'),'utf8'), /Open only indexed memory/);
+  assert.match(await fs.readFile(path.join(root,'AGENTS.md'),'utf8'), /message is exactly `1`/);
+  assert.match(await fs.readFile(path.join(root,'.ai-brain','IDEAS.md'),'utf8'), /acquisition\/retention loop/);
+  assert.match(await fs.readFile(path.join(root,'.ai-brain','GIT.md'),'utf8'), /release PR.*develop/s);
+
+  const doctor = spawnSync(process.execPath, [cli, 'doctor', '--root', root], { encoding: 'utf8' });
+  assert.equal(doctor.status, 0, doctor.stderr);
+  assert.match(doctor.stdout, /OK project brain/);
+});
+
+test('postinstall bootstraps the install target so message 1 has meaning', async (t) => {
+  const root = await fs.mkdtemp(path.join(os.tmpdir(), 'plan-ai-postinstall-'));
+  t.after(() => fs.rm(root, { recursive: true, force: true }));
+  const result = spawnSync(process.execPath, [path.resolve('bin/postinstall.mjs')], {
+    encoding: 'utf8',
+    env: { ...process.env, INIT_CWD: root }
+  });
+  assert.equal(result.status, 0, result.stderr);
+  assert.match(await fs.readFile(path.join(root, 'AGENTS.md'), 'utf8'), /activate or resume Project Brain/);
+  assert.match(result.stdout, /Start a new AI task and send `1`/);
+});
+
+test('initializes a new project in noninteractive mode', async (t) => {
+  const root = await fs.mkdtemp(path.join(os.tmpdir(), 'plan-ai-new-'));
+  t.after(() => fs.rm(root, { recursive: true, force: true }));
+  const result = spawnSync(process.execPath, [cli, 'init', '--root', root, '--yes'], { encoding: 'utf8' });
+  assert.equal(result.status, 0, result.stderr);
+  assert.match(await fs.readFile(path.join(root,'.ai-brain','CODEBASE.md'),'utf8'), /new project/);
+});

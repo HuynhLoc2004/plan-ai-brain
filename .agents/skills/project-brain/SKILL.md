@@ -1,0 +1,18 @@
+---
+name: project-brain
+description: Initialize, plan, resume, implement, test, secure, coordinate, or deploy this web project using token-efficient local Markdown memory. Use for new projects, unfamiliar existing codebases, feature work, handoffs, architecture, dynamic content, modern responsive UX, security, quality, or deployment.
+---
+
+# Project Brain
+
+1. Read `AGENTS.md`, `.ai-brain/INDEX.md` and `.ai-brain/CURRENT.md`.
+2. If absent, run `npx plan-ai-brain init`. Run `doctor`; use `sync` only when the code structure changed.
+3. Open only indexed memory and source relevant to the task. For existing code, verify from CODEBASE → manifests → routes → direct dependencies → tests. Do not rescan everything by default.
+4. Confirm contributor, feature and branch. Ask only questions that change scope, safety, architecture, cost or acceptance; recommend a default when possible.
+5. Create/update one feature file with owner, scope, criteria, flow, contracts, security, algorithm, tests and concise work log.
+6. Implement the smallest vertical slice; verify relevant types, lint, build, tests, responsive/accessibility states, security, performance and rollback.
+7. Update feature memory, CURRENT, ROADMAP, DECISIONS and run `sync` after structural changes. Propose the next highest-value step.
+
+Keep secrets out of prompts, Markdown, Git, logs and client code. Enforce server-side authorization and validation. Make admin-owned business content dynamic, but keep true constants in code. Add caches, queues, payments, realtime or immersive effects only when requirements justify their cost and failure modes.
+
+If the idea is missing or weak, propose differentiated product directions with target user, unique hook, acquisition/retention loop, monetization option, validation experiment and risk. Recommend useful ideas proactively, but avoid unnecessary technology. Record every meaningful user proposal and AI recommendation in IDEAS; record acceptance in PROJECT/ROADMAP, implementation and test evidence in the feature log, major choices in DECISIONS, and the next resume action in CURRENT. Never use chat history as the only record.

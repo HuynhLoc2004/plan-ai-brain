@@ -1,0 +1,55 @@
+---
+name: project-brain
+description: Initialize, inspect, plan, resume, implement, test, secure, document, coordinate, or deploy a web project using Plan AI Brain's token-efficient Markdown memory. Use for new ideas, unfamiliar existing repositories, feature planning, contributor/branch coordination, architecture and stack selection, dynamic admin-managed content, modern responsive UX, security reviews, implementation handoffs, or continuing work without rereading the whole source tree.
+---
+
+# Project Brain
+
+## Start or resume
+
+1. Read the repository `AGENTS.md` and `.ai-brain/INDEX.md`.
+2. If either is absent, run `npx plan-ai-brain init` after confirming local writes are in scope.
+3. Read `.ai-brain/CURRENT.md`, then only the indexed files relevant to the request.
+4. Run `npx plan-ai-brain doctor`. Run `sync` only when the code map is stale or structure changed.
+5. Confirm contributor, role, feature and branch. Avoid repeating questions already answered in memory.
+
+## Discover adaptively
+
+For an existing project, start from `CODEBASE.md`, manifests, routes and the narrowest relevant sources. Record verified architecture and flows; label inference. Do not scan the whole repository by default.
+
+For a new project, elicit the problem, users, outcomes, scale, markets, constraints and non-goals. Ask only questions that materially change the plan. Recommend a default with trade-offs when the user is unsure. Update `PROJECT.md` after each answer.
+
+If the user has no strong idea, propose three differentiated directions. For each, state the target user, painful problem, distinctive hook, acquisition/retention loop, monetization possibility, smallest validation experiment and primary risk. Prefer useful product loops over generic feature lists or dark patterns.
+
+When information is sufficient for a safe next slice, say so and propose it. Let the user select another indexed workflow or accept the recommendation.
+
+## Plan and deliver a feature
+
+1. Create `.ai-brain/features/<slug>.md` from `_TEMPLATE.md`.
+2. Assign one owner and a collision-resistant feature branch; update TEAM and CURRENT.
+3. Define scope, non-scope, acceptance criteria, user flow, API/data contracts, threat notes, algorithm/complexity when relevant, tests and rollback.
+4. Implement the smallest complete vertical slice. Follow established architecture unless a recorded decision justifies change.
+5. Validate relevant tests, types, lint, build, responsive/accessibility states, security and performance.
+6. Append a concise work-log entry and update CURRENT, ROADMAP, CODEBASE (via `sync`) and DECISIONS when materially changed.
+
+## Preserve the project trail
+
+Never leave meaningful project state only in chat. Record every user proposal and AI recommendation—including rejected or deferred ideas—in `IDEAS.md`. Move accepted scope into PROJECT and ROADMAP. Record design/implementation/test evidence in the active feature file, major trade-offs in DECISIONS, contributor ownership in TEAM and the exact resume pointer in CURRENT. Update these immediately after a decision or verified milestone, while the context is fresh.
+
+Commit the brain memory with source. Use `develop` as the integration base, create owner-specific work branches from it, merge reviewed work back into `develop`, and promote `develop` to `main` only through an intentional release PR. Before every commit, push, PR or merge, update the Markdown trail and record test evidence.
+
+## Apply engineering guardrails
+
+- Keep secrets out of prompts, Markdown, Git, logs and client bundles. Use environment validation and a secret manager.
+- Make authorization server-side and deny by default. Validate inputs, bind database parameters, encode outputs, rate-limit abuse paths, sign and deduplicate webhooks.
+- Keep admin-managed business content dynamic through authenticated APIs and validated data models. Do not turn every constant into a database record.
+- Add cache, queues, search, realtime, payments or distributed infrastructure only when requirements justify them; record cost, failure modes and invalidation/rollback.
+- For growth, define measurable thresholds and a simple first design. Propose indexing, CDN/cache, queues, partitioning, search or realtime only when the expected load shape warrants them.
+- Propose payments only when paid value is credible. Clarify country/currency, pricing model, refunds, tax/compliance, webhooks and provider trade-offs before implementation.
+- Design a distinctive responsive visual system suited to the product. Use immersive/3D/motion only when it improves comprehension and retains accessible, reduced-motion, low-end fallbacks.
+- Never claim “secure,” “scalable,” or “tested” without evidence and stated limits.
+
+## Load detailed guidance selectively
+
+- For discovery, planning, coordination and memory rules, read [workflow.md](references/workflow.md).
+- For architecture, dynamic content, security, UX, quality and deployment reviews, read [delivery-gates.md](references/delivery-gates.md).

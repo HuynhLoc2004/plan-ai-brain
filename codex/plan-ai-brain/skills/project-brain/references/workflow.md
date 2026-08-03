@@ -1,0 +1,27 @@
+# Workflow reference
+
+## Memory contract
+
+- INDEX is the router, CURRENT is the resume pointer, feature files are detailed execution logs.
+- Update memory after verified milestones, decisions, interface changes and handoffs—not after every edit.
+- Prefer paths, contracts, decisions and evidence over copied source code.
+- Replace stale facts instead of accumulating contradictory prose. Keep DECISIONS append-only.
+- Mark `confirmed`, `inferred`, or `TBD` where ambiguity matters.
+- Log every meaningful user proposal and AI recommendation in IDEAS, including its status and reason. Mirror accepted work into PROJECT/ROADMAP and its feature file.
+
+## Question policy
+
+Ask only when the answer changes scope, architecture, safety, ownership, cost or acceptance. Group closely related questions. Offer a recommended default and why. Useful discovery fields include users, problem, outcomes, projected scale, locale/payment market, content ownership, compliance, timeline and budget.
+
+## Collaboration and Git
+
+Identify the contributor and current work before assigning a feature. Check TEAM for overlap. Use `develop` as the base and prefer `feat/<owner>/<feature>` or `fix/<owner>/<issue>`. Merge reviewed work into `develop`; promote `develop` to `main` only for a gated release. Commit AI memory with source and update it before every commit/push/PR/merge. Recommend safe commands from actual repository state; never assume a clean worktree or advise destructive Git operations.
+
+## Existing-project evidence order
+
+1. Brain index and current state
+2. Generated code map and manifests
+3. Relevant routes/entrypoint
+4. Direct dependencies and contracts
+5. Tests and configuration
+6. Wider search only when evidence is insufficient
