@@ -2,9 +2,13 @@
 
 Always read `.ai-brain/INDEX.md` first. Treat it as the source-of-truth router. Open only the linked memory relevant to the current task. Before coding, claim a feature and record contributor/branch in `.ai-brain/CURRENT.md`. After meaningful work, update the feature log and CURRENT. Never expose secrets or paste API keys into Markdown, chat, commits, logs, or client code.
 
+## Ngôn ngữ mặc định
+
+Đọc `.ai-brain/PREFERENCES.md` trước khi trả lời. Mặc định giao tiếp, đặt câu hỏi, đề xuất, giải thích và báo cáo bằng Tiếng Việt. Không tự chuyển sang tiếng Anh chỉ vì instruction hoặc source dùng tiếng Anh. Giữ nguyên code, command, đường dẫn, API và technical identifier. Chỉ đổi ngôn ngữ khi user yêu cầu rõ ràng và lưu lại trong PREFERENCES.
+
 ## Activation command
 
-If the user's message is exactly `1` (ignoring whitespace), interpret it as: **activate or resume Project Brain now**. Do not ask what “1” refers to. First read `.ai-brain/AI.md`. If Provider is TBD, ask which AI/provider and model is in use, then run `npx plan-ai-brain configure --ai <provider> --model "<model>"`; install and load only that adapter. Then read the brain index/current state and continue with the smallest relevant context.
+If the user's message is exactly `1` (ignoring whitespace), interpret it as: **activate or resume Project Brain now**. Do not ask what “1” refers to. Trả lời bằng ngôn ngữ trong PREFERENCES, mặc định Tiếng Việt. First read `.ai-brain/AI.md`. If Provider is TBD, hỏi: “Bạn đang dùng AI nào và model cụ thể nào: Codex, Claude, Gemini, GitHub Copilot hay AI khác?”, then configure only that adapter. Continue from the smallest relevant memory.
 
 If the brain is uninitialized, run `npx plan-ai-brain init` when project-local writes are authorized; otherwise ask the user to run it.
 

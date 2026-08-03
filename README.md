@@ -16,6 +16,8 @@ Installation automatically creates only the universal entry instruction and brai
 
 The AI interprets it as “activate or resume Project Brain,” asks which AI/model you use, then installs only its matching adapter. If lifecycle scripts are disabled, initialize manually with `npx plan-ai-brain` and choose `1`. For automation:
 
+Default user-facing language is Tiếng Việt. The AI must ask questions and make recommendations in Vietnamese after `1`; code and technical identifiers remain unchanged. Override with `--language en` or another explicit language.
+
 ```bash
 npx plan-ai-brain init --yes --name "your-name" --role developer
 npx plan-ai-brain configure --ai codex --model "your-model"

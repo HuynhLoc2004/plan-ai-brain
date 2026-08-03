@@ -8,6 +8,7 @@
 - [x] Add bounded high-signal scanning for large existing repositories
 - [x] Add one-AI-at-a-time onboarding and delta-only memory updates
 - [x] Add beginner-friendly environment, dependency, Docker, UX-performance and safe-logging guidance
+- [x] Add persistent Vietnamese-first activation and language override
 
 ## Next
 

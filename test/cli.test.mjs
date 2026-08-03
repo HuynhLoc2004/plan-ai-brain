@@ -31,6 +31,8 @@ test('initializes and indexes an existing project without indexing secrets', asy
   assert.equal(await fileExists(path.join(root,'.agents','skills','project-brain','SKILL.md')), false);
   assert.equal(await fileExists(path.join(root,'CLAUDE.md')), false);
   assert.match(await fs.readFile(path.join(root,'.ai-brain','AI.md'),'utf8'), /Provider: TBD/);
+  assert.match(await fs.readFile(path.join(root,'.ai-brain','PREFERENCES.md'),'utf8'), /Language name: Tiếng Việt/);
+  assert.match(await fs.readFile(path.join(root,'AGENTS.md'),'utf8'), /Mặc định giao tiếp[\s\S]*Tiếng Việt/);
   const environment = await fs.readFile(path.join(root,'.ai-brain','ENVIRONMENT.md'),'utf8');
   assert.match(environment, /Docker\/devcontainer when reproducibility/);
   assert.match(environment, /install → start → smoke test/);
@@ -47,10 +49,11 @@ test('initializes and indexes an existing project without indexing secrets', asy
   const stale = spawnSync(process.execPath, [cli, 'doctor', '--root', root], { encoding: 'utf8' });
   assert.match(stale.stdout, /snapshot is stale/);
 
-  const configured = spawnSync(process.execPath, [cli, 'configure', '--root', root, '--ai', 'codex', '--model', 'gpt-test'], { encoding: 'utf8' });
+  const configured = spawnSync(process.execPath, [cli, 'configure', '--root', root, '--ai', 'codex', '--model', 'gpt-test', '--language', 'en'], { encoding: 'utf8' });
   assert.equal(configured.status, 0, configured.stderr);
   assert.match(await fs.readFile(path.join(root,'.agents','skills','project-brain','SKILL.md'),'utf8'), /Open only indexed memory/);
   assert.match(await fs.readFile(path.join(root,'.ai-brain','AI.md'),'utf8'), /Provider: codex[\s\S]*Model: gpt-test/);
+  assert.match(await fs.readFile(path.join(root,'.ai-brain','PREFERENCES.md'),'utf8'), /Language name: English/);
   assert.equal(await fileExists(path.join(root,'CLAUDE.md')), false);
 
   const switched = spawnSync(process.execPath, [cli, 'configure', '--root', root, '--ai', 'claude', '--model', 'claude-test'], { encoding: 'utf8' });
