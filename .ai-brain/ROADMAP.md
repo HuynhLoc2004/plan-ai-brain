@@ -9,6 +9,7 @@
 - [x] Add one-AI-at-a-time onboarding and delta-only memory updates
 - [x] Add beginner-friendly environment, dependency, Docker, UX-performance and safe-logging guidance
 - [x] Add persistent Vietnamese-first activation and language override
+- [x] Add activation state machine and session-aware Git freshness checks
 
 ## Next
 

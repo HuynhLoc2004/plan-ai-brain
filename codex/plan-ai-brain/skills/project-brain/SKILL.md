@@ -14,6 +14,14 @@ description: Initialize, inspect, plan, resume, implement, test, secure, documen
 4. Run `npx plan-ai-brain doctor`. Run `sync` only when the code map is stale or structure changed.
 5. Confirm contributor, role, feature and branch. Avoid repeating questions already answered in memory.
 
+## Choose the correct activation state
+
+- **NEW_EMPTY**: CODEBASE says new/no source and PROJECT is TBD. Ask the user's idea first. If absent, propose three differentiated directions with validation paths. Update IDEAS/PROJECT only; do not invent an active feature, create a branch or make Git remote the blocker.
+- **EXISTING_CODE**: CODEBASE reports source. Derive the product, architecture and likely next work from the bounded map, then open only relevant modules to verify. Update the plan to fit the code; never invent an unrelated product.
+- **READY_TO_BUILD**: The user accepted an idea/feature and acceptance criteria are sufficient. Only now assign ownership, synchronize Git, create/resume the work branch and implement.
+
+Before implementation or resuming after a break, read SESSION and inspect the real worktree, branch, remote and upstream. With a remote, fetch first; pull only `--ff-only` when the worktree is clean and the current tracking branch can fast-forward. Update develop before branching new work. For a resumed feature behind origin/develop, summarize commits since the last checkpoint, integrate develop using the team's non-rewriting policy, retest and update SESSION. Never pull over local changes, hide divergence or let a missing remote block idea discovery.
+
 ## Set up the environment
 
 Read ENVIRONMENT only when setup, install, run, test, build or deploy tooling is relevant. Detect the existing runtime, version files, manifests, lockfile and required services before proposing changes. Reuse the established package manager; for a new project choose the smallest maintained stack that meets confirmed needs.

@@ -37,6 +37,10 @@ test('initializes and indexes an existing project without indexing secrets', asy
   assert.match(environment, /Docker\/devcontainer when reproducibility/);
   assert.match(environment, /install → start → smoke test/);
   assert.match(environment, /license, release health, vulnerabilities/);
+  const session = await fs.readFile(path.join(root,'.ai-brain','SESSION.md'),'utf8');
+  assert.match(session, /fetch first/);
+  assert.match(session, /fast-forward-only pull/);
+  assert.match(session, /not before initial idea discovery/);
   assert.match(await fs.readFile(path.join(root,'AGENTS.md'),'utf8'), /message is exactly `1`/);
   assert.match(await fs.readFile(path.join(root,'.ai-brain','IDEAS.md'),'utf8'), /acquisition\/retention loop/);
   assert.match(await fs.readFile(path.join(root,'.ai-brain','GIT.md'),'utf8'), /release PR.*develop/s);
@@ -88,4 +92,9 @@ test('initializes a new project in noninteractive mode', async (t) => {
   const result = spawnSync(process.execPath, [cli, 'init', '--root', root, '--yes'], { encoding: 'utf8' });
   assert.equal(result.status, 0, result.stderr);
   assert.match(await fs.readFile(path.join(root,'.ai-brain','CODEBASE.md'),'utf8'), /new project/);
+  const current = await fs.readFile(path.join(root,'.ai-brain','CURRENT.md'),'utf8');
+  assert.match(current, /Active feature: discovery/);
+  assert.match(current, /Branch: TBD/);
+  const agents = await fs.readFile(path.join(root,'AGENTS.md'),'utf8');
+  assert.match(agents, /new empty project[\s\S]*do not create a feature branch yet/i);
 });

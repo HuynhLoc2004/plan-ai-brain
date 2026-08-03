@@ -12,6 +12,8 @@ Preserve the history of product and technical proposals without silently turning
 | 2026-08-03 | User | Let AI set up the optimal environment and dependencies for beginners | Faster time-to-working-site with fewer setup errors and tokens | Tool bloat, unsafe packages or Docker overhead | Inspect first; project-local installs; evidence-based native/Docker choice; verify every stage | accepted |
 | 2026-08-03 | User | Prioritize powerful smooth UX and prevent key/log leaks | Better retention and safer production operation | Heavy visuals can cause jank; excessive logs can expose data | Performance budgets, low-end/slow-network tests and allowlisted redacted logging | accepted |
 | 2026-08-03 | User | Speak Vietnamese after activation instead of making English recommendations | Accessible onboarding and decisions for Vietnamese non-programmers | Technical terms may be mistranslated | Vietnamese-first communication with original code/commands/identifiers preserved | accepted |
+| 2026-08-03 | User | Empty projects must discuss ideas before branches; coded projects must plan from code | Prevent irrelevant feature state and wasted tokens | Incorrect state detection could skip needed discovery | Explicit NEW_EMPTY / EXISTING_CODE / READY_TO_BUILD activation states | accepted |
+| 2026-08-03 | User | Check remote changes after coding breaks and synchronize safely before work | Avoid building on stale branches or missing teammates' changes | Blind pull can overwrite/conflict with local work | Session timestamps, fetch first, clean fast-forward-only pull and develop comparison | accepted |
 
 ## Idea policy
 

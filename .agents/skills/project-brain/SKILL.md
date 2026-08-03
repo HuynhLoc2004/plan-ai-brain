@@ -8,9 +8,11 @@ description: Initialize, plan, resume, implement, test, secure, coordinate, or d
 1. Read `AGENTS.md`, `.ai-brain/INDEX.md` and `.ai-brain/CURRENT.md`.
    Read PREFERENCES and use its user-facing language for all communication. Default to Tiếng Việt; preserve code and technical identifiers.
 2. If absent, run `npx plan-ai-brain init`. Run `doctor`; use `sync` only when the code structure changed.
+   Classify from CODEBASE/PROJECT: NEW_EMPTY, EXISTING_CODE or READY_TO_BUILD. For NEW_EMPTY, discuss/propose ideas and update IDEAS/PROJECT without creating a branch. For EXISTING_CODE, plan from the bounded code map and do not invent an unrelated product. Create/resume a branch only at READY_TO_BUILD.
 3. Open only indexed memory and source relevant to the task. For existing code, verify from CODEBASE → manifests → routes → direct dependencies → tests. Do not rescan everything by default.
    For a large repository, expand one dependency layer at a time only when saved evidence is insufficient. Summarize verified stable flows, contracts and module responsibilities in the feature file or ARCHITECTURE so later sessions do not rediscover them.
 4. Confirm contributor, feature and branch. Ask only questions that change scope, safety, architecture, cost or acceptance; recommend a default when possible.
+   Before implementation or resuming after a break, inspect SESSION and Git. Fetch when a remote exists; fast-forward pull only a clean tracking branch. Update develop before new work, compare resumed features with origin/develop, safely integrate relevant changes, retest and checkpoint SESSION. Missing remote must not block idea discovery.
    When setup is needed, inspect manifests/lockfiles/runtime first, choose the simplest maintained environment, install required dependencies project-locally, and verify install → start → smoke test. Use Docker only when reproducibility, native dependencies or multiple services justify it. Record exact commands and decisions in ENVIRONMENT. Guide beginners in plain language.
 5. Create/update one feature file with owner, scope, criteria, flow, contracts, security, algorithm, tests and concise work log.
 6. Implement the smallest vertical slice; verify relevant types, lint, build, tests, responsive/accessibility states, security, performance and rollback.
