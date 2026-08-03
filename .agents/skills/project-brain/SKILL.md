@@ -8,6 +8,7 @@ description: Initialize, plan, resume, implement, test, secure, coordinate, or d
 1. Read `AGENTS.md`, `.ai-brain/INDEX.md` and `.ai-brain/CURRENT.md`.
 2. If absent, run `npx plan-ai-brain init`. Run `doctor`; use `sync` only when the code structure changed.
 3. Open only indexed memory and source relevant to the task. For existing code, verify from CODEBASE → manifests → routes → direct dependencies → tests. Do not rescan everything by default.
+   For a large repository, expand one dependency layer at a time only when saved evidence is insufficient. Summarize verified stable flows, contracts and module responsibilities in the feature file or ARCHITECTURE so later sessions do not rediscover them.
 4. Confirm contributor, feature and branch. Ask only questions that change scope, safety, architecture, cost or acceptance; recommend a default when possible.
 5. Create/update one feature file with owner, scope, criteria, flow, contracts, security, algorithm, tests and concise work log.
 6. Implement the smallest vertical slice; verify relevant types, lint, build, tests, responsive/accessibility states, security, performance and rollback.

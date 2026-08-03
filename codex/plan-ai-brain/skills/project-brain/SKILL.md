@@ -17,6 +17,8 @@ description: Initialize, inspect, plan, resume, implement, test, secure, documen
 
 For an existing project, start from `CODEBASE.md`, manifests, routes and the narrowest relevant sources. Record verified architecture and flows; label inference. Do not scan the whole repository by default.
 
+For a large repository, follow feature memory → relevant route/entry → direct imports → tests. Expand one dependency layer at a time only if saved evidence is insufficient. After verifying a stable module responsibility, contract or flow, write a concise summary to the feature file or ARCHITECTURE so future sessions do not rediscover it. Run `doctor` first and rescan only when its fingerprint is stale.
+
 For a new project, elicit the problem, users, outcomes, scale, markets, constraints and non-goals. Ask only questions that materially change the plan. Recommend a default with trade-offs when the user is unsure. Update `PROJECT.md` after each answer.
 
 If the user has no strong idea, propose three differentiated directions. For each, state the target user, painful problem, distinctive hook, acquisition/retention loop, monetization possibility, smallest validation experiment and primary risk. Prefer useful product loops over generic feature lists or dark patterns.
