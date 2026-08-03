@@ -47,3 +47,4 @@ Assert generated ENVIRONMENT contains native-vs-Docker decision guidance, beginn
 - 2026-08-03: Verification passed: 3/3 automated tests, Node syntax checks, codebase sync, brain doctor and npm package dry-run.
 - 2026-08-03: Committed implementation as `a5d4cd0` (`feat: guide beginner-friendly secure setup`). Push/PR remains pending because no remote is configured.
 - 2026-08-03: Resumed Project Brain, refreshed the codebase snapshot to 36 indexed files, and verified `node ./bin/plan-ai.mjs doctor` passes. Latest local branch commit before this memory update: `a1a074b`.
+- 2026-08-03: Merged locally into `develop` as `32f6cd4`; remote push remains pending.

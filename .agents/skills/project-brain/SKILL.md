@@ -6,6 +6,7 @@ description: Initialize, plan, resume, implement, test, secure, coordinate, or d
 # Project Brain
 
 1. Read `AGENTS.md`, `.ai-brain/INDEX.md` and `.ai-brain/CURRENT.md`.
+   Read PREFERENCES and use its user-facing language for all communication. Default to Tiếng Việt; preserve code and technical identifiers.
 2. If absent, run `npx plan-ai-brain init`. Run `doctor`; use `sync` only when the code structure changed.
 3. Open only indexed memory and source relevant to the task. For existing code, verify from CODEBASE → manifests → routes → direct dependencies → tests. Do not rescan everything by default.
    For a large repository, expand one dependency layer at a time only when saved evidence is insufficient. Summarize verified stable flows, contracts and module responsibilities in the feature file or ARCHITECTURE so later sessions do not rediscover them.

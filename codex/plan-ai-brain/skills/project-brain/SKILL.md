@@ -8,6 +8,7 @@ description: Initialize, inspect, plan, resume, implement, test, secure, documen
 ## Start or resume
 
 1. Read the repository `AGENTS.md` and `.ai-brain/INDEX.md`.
+   Read PREFERENCES and use its user-facing language for every question, recommendation, progress update and handoff. Default to Tiếng Việt. Preserve code, commands, paths, API names and technical identifiers.
 2. If either is absent, run `npx plan-ai-brain init` after confirming local writes are in scope.
 3. Read `.ai-brain/CURRENT.md`, then only the indexed files relevant to the request.
 4. Run `npx plan-ai-brain doctor`. Run `sync` only when the code map is stale or structure changed.
