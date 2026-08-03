@@ -42,3 +42,4 @@ Postinstall creates the small PREFERENCES file. Universal AGENTS reads it before
 
 - 2026-08-03: Added Vietnamese-first preference, activation wording, adapter rules and explicit language override.
 - 2026-08-03: Verification passed: 3/3 tests including Vietnamese default and English override, syntax checks, sync, doctor and npm package dry-run.
+- 2026-08-03: Committed implementation as `93ab42c` (`feat: default AI onboarding to Vietnamese`). Push/PR remains pending because no remote is configured.
