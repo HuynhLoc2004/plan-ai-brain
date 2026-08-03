@@ -40,3 +40,4 @@ Run `npm test`, `npm run check`, `npx plan-ai-brain sync`, and `npx plan-ai-brai
 ## Work log
 
 - 2026-08-03: Added shared-memory and develop-first policies across templates and Codex skill. Added GIT/IDEAS routing and mandatory pre-Git memory update rule. Fixed `.mjs/.cjs` source discovery. Tests: 3/3 passed; syntax check passed; doctor to be refreshed after final sync.
+- 2026-08-03: Initialized Git on `develop` and committed the complete package plus AI Brain as `7d1d3d0` (`feat: initialize shared Plan AI Brain workflow`). Push is pending because no remote is configured.
