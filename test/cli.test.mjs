@@ -11,7 +11,10 @@ test('initializes and indexes an existing project without indexing secrets', asy
   const root = await fs.mkdtemp(path.join(os.tmpdir(), 'plan-ai-'));
   t.after(() => fs.rm(root, { recursive: true, force: true }));
   await fs.mkdir(path.join(root, 'src', 'pages'), { recursive: true });
-  await fs.writeFile(path.join(root, 'src', 'pages', 'home.tsx'), 'export default function Home() {}');
+  await fs.writeFile(path.join(root, 'src', 'pages', 'home.tsx'), "import { api } from '../services/api'; export default function Home() {}");
+  await fs.mkdir(path.join(root, 'src', 'services'), { recursive: true });
+  await fs.writeFile(path.join(root, 'src', 'services', 'api.ts'), 'export const api = { get() {} };');
+  for (let index = 0; index < 120; index++) await fs.writeFile(path.join(root, 'src', `module-${index}.ts`), `export const value${index} = ${index};`);
   await fs.writeFile(path.join(root, '.env'), 'SECRET=never-index');
   await fs.writeFile(path.join(root, 'package.json'), JSON.stringify({ name: 'fixture', scripts: { test: 'node --test' }, dependencies: { react: '1.0.0' } }));
 
@@ -20,6 +23,9 @@ test('initializes and indexes an existing project without indexing secrets', asy
   const map = await fs.readFile(path.join(root, '.ai-brain', 'CODEBASE.md'), 'utf8');
   assert.match(map, /existing project/);
   assert.match(map, /src\/pages\/home\.tsx/);
+  assert.match(map, /imports=\.\.\/services\/api/);
+  assert.match(map, /High-signal module index \(60\/122 source files sampled\)/);
+  assert.ok(map.length < 30000, `CODEBASE.md unexpectedly large: ${map.length}`);
   assert.doesNotMatch(map, /\.env|never-index/);
   assert.match(await fs.readFile(path.join(root,'.ai-brain','CURRENT.md'),'utf8'), /Contributor: Loc/);
   assert.match(await fs.readFile(path.join(root,'.agents','skills','project-brain','SKILL.md'),'utf8'), /Open only indexed memory/);
@@ -30,6 +36,10 @@ test('initializes and indexes an existing project without indexing secrets', asy
   const doctor = spawnSync(process.execPath, [cli, 'doctor', '--root', root], { encoding: 'utf8' });
   assert.equal(doctor.status, 0, doctor.stderr);
   assert.match(doctor.stdout, /OK project brain/);
+
+  await fs.appendFile(path.join(root, 'src', 'pages', 'home.tsx'), '\nexport const changed = true;');
+  const stale = spawnSync(process.execPath, [cli, 'doctor', '--root', root], { encoding: 'utf8' });
+  assert.match(stale.stdout, /snapshot is stale/);
 });
 
 test('postinstall bootstraps the install target so message 1 has meaning', async (t) => {
