@@ -7,6 +7,8 @@ Preserve the history of product and technical proposals without silently turning
 | 2026-08-03 | User | Commit AI Brain memory with source | Shared plan/history across contributors and agents | Merge conflicts if logs are overly verbose | Keep entries concise and feature-scoped | accepted |
 | 2026-08-03 | User | Use develop as integration base and main only for releases | Protect stable main while parallel features merge through develop | Requires disciplined PR gates | Adopt work branch → develop → release PR → main | accepted |
 | 2026-08-03 | User | Read large existing codebases once and resume from compact Markdown | Major token savings and faster cross-session continuation | A summary can become stale or omit behavior | Use bounded high-signal sampling, fingerprints and progressive verification | accepted |
+| 2026-08-03 | User | Ask the active AI/model after `1` and install only its adapter | Avoid irrelevant skill files and use each AI's native strengths | Provider capabilities differ and switching can overwrite edits | Selective configure command; preserve edited files; record capability in AI.md | accepted |
+| 2026-08-03 | User | Persist every out-of-plan request through feature completion without touching unrelated memory | Accurate resumable history with low token overhead | Duplicate/stale notes if every file is rewritten | Delta-only routing to IDEAS, plan, one feature log and CURRENT | accepted |
 
 ## Idea policy
 

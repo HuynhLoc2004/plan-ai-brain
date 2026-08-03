@@ -4,7 +4,7 @@ Always read `.ai-brain/INDEX.md` first. Treat it as the source-of-truth router. 
 
 ## Activation command
 
-If the user's message is exactly `1` (ignoring whitespace), interpret it as: **activate or resume Project Brain now**. Do not ask what “1” refers to. Read the brain index and current state, run the initialization or doctor command when needed, detect whether source already exists, then briefly report the detected state and ask only the highest-priority missing discovery question—or recommend the next step when information is sufficient.
+If the user's message is exactly `1` (ignoring whitespace), interpret it as: **activate or resume Project Brain now**. Do not ask what “1” refers to. First read `.ai-brain/AI.md`. If Provider is TBD, ask which AI/provider and model is in use, then run `npx plan-ai-brain configure --ai <provider> --model "<model>"`; install and load only that adapter. Then read the brain index/current state and continue with the smallest relevant context.
 
 If the brain is uninitialized, run `npx plan-ai-brain init` when project-local writes are authorized; otherwise ask the user to run it.
 

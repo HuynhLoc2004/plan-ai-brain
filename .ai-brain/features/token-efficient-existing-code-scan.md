@@ -47,3 +47,4 @@ Walk is O(F) for F files. Sorting is O(F log F). Source sampling is capped at 60
 
 - 2026-08-03: Implemented bounded high-signal scanner and progressive source-resume protocol. Tests: 3/3 pass, including 122-module stress fixture; syntax check pass; project doctor current.
 - 2026-08-03: Committed implementation as `efe5d30` (`feat: add token-efficient existing code scan`). Push/PR is pending because no remote is configured.
+- 2026-08-03: Merged locally into `develop` as merge commit `8b9e402` after tests passed. Remote push remains pending.

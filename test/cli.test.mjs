@@ -28,7 +28,9 @@ test('initializes and indexes an existing project without indexing secrets', asy
   assert.ok(map.length < 30000, `CODEBASE.md unexpectedly large: ${map.length}`);
   assert.doesNotMatch(map, /\.env|never-index/);
   assert.match(await fs.readFile(path.join(root,'.ai-brain','CURRENT.md'),'utf8'), /Contributor: Loc/);
-  assert.match(await fs.readFile(path.join(root,'.agents','skills','project-brain','SKILL.md'),'utf8'), /Open only indexed memory/);
+  assert.equal(await fileExists(path.join(root,'.agents','skills','project-brain','SKILL.md')), false);
+  assert.equal(await fileExists(path.join(root,'CLAUDE.md')), false);
+  assert.match(await fs.readFile(path.join(root,'.ai-brain','AI.md'),'utf8'), /Provider: TBD/);
   assert.match(await fs.readFile(path.join(root,'AGENTS.md'),'utf8'), /message is exactly `1`/);
   assert.match(await fs.readFile(path.join(root,'.ai-brain','IDEAS.md'),'utf8'), /acquisition\/retention loop/);
   assert.match(await fs.readFile(path.join(root,'.ai-brain','GIT.md'),'utf8'), /release PR.*develop/s);
@@ -40,6 +42,19 @@ test('initializes and indexes an existing project without indexing secrets', asy
   await fs.appendFile(path.join(root, 'src', 'pages', 'home.tsx'), '\nexport const changed = true;');
   const stale = spawnSync(process.execPath, [cli, 'doctor', '--root', root], { encoding: 'utf8' });
   assert.match(stale.stdout, /snapshot is stale/);
+
+  const configured = spawnSync(process.execPath, [cli, 'configure', '--root', root, '--ai', 'codex', '--model', 'gpt-test'], { encoding: 'utf8' });
+  assert.equal(configured.status, 0, configured.stderr);
+  assert.match(await fs.readFile(path.join(root,'.agents','skills','project-brain','SKILL.md'),'utf8'), /Open only indexed memory/);
+  assert.match(await fs.readFile(path.join(root,'.ai-brain','AI.md'),'utf8'), /Provider: codex[\s\S]*Model: gpt-test/);
+  assert.equal(await fileExists(path.join(root,'CLAUDE.md')), false);
+
+  const switched = spawnSync(process.execPath, [cli, 'configure', '--root', root, '--ai', 'claude', '--model', 'claude-test'], { encoding: 'utf8' });
+  assert.equal(switched.status, 0, switched.stderr);
+  assert.equal(await fileExists(path.join(root,'.agents','skills','project-brain','SKILL.md')), false);
+  assert.equal(await fileExists(path.join(root,'CLAUDE.md')), true);
+  assert.equal(await fileExists(path.join(root,'.claude','skills','project-brain','SKILL.md')), true);
+  assert.equal(await fileExists(path.join(root,'GEMINI.md')), false);
 });
 
 test('postinstall bootstraps the install target so message 1 has meaning', async (t) => {
@@ -52,7 +67,13 @@ test('postinstall bootstraps the install target so message 1 has meaning', async
   assert.equal(result.status, 0, result.stderr);
   assert.match(await fs.readFile(path.join(root, 'AGENTS.md'), 'utf8'), /activate or resume Project Brain/);
   assert.match(result.stdout, /Start a new AI task and send `1`/);
+  assert.equal(await fileExists(path.join(root, 'CLAUDE.md')), false);
+  assert.equal(await fileExists(path.join(root, '.agents', 'skills', 'project-brain', 'SKILL.md')), false);
 });
+
+async function fileExists(file) {
+  try { await fs.access(file); return true; } catch { return false; }
+}
 
 test('initializes a new project in noninteractive mode', async (t) => {
   const root = await fs.mkdtemp(path.join(os.tmpdir(), 'plan-ai-new-'));
