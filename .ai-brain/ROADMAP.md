@@ -6,6 +6,7 @@
 - [x] Add Codex/Claude/Gemini/Copilot adapters and activation command
 - [x] Add shared-memory develop/feature/main Git workflow
 - [x] Add bounded high-signal scanning for large existing repositories
+- [x] Add one-AI-at-a-time onboarding and delta-only memory updates
 
 ## Next
 

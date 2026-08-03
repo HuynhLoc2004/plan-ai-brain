@@ -38,6 +38,8 @@ When information is sufficient for a safe next slice, say so and propose it. Let
 
 Never leave meaningful project state only in chat. Record every user proposal and AI recommendation—including rejected or deferred ideas—in `IDEAS.md`. Move accepted scope into PROJECT and ROADMAP. Record design/implementation/test evidence in the active feature file, major trade-offs in DECISIONS, contributor ownership in TEAM and the exact resume pointer in CURRENT. Update these immediately after a decision or verified milestone, while the context is fresh.
 
+Compare every new request with the saved plan. Record only its delta and update only affected Markdown; do not rewrite or load unrelated memory. Track a feature continuously from proposal → acceptance → implementation → test evidence → completion in one feature file, with CURRENT pointing to its latest resume action.
+
 Commit the brain memory with source. Use `develop` as the integration base, create owner-specific work branches from it, merge reviewed work back into `develop`, and promote `develop` to `main` only through an intentional release PR. Before every commit, push, PR or merge, update the Markdown trail and record test evidence.
 
 ## Apply engineering guardrails

@@ -14,6 +14,8 @@ description: Initialize, plan, resume, implement, test, secure, coordinate, or d
 6. Implement the smallest vertical slice; verify relevant types, lint, build, tests, responsive/accessibility states, security, performance and rollback.
 7. Update feature memory, CURRENT, ROADMAP, DECISIONS and run `sync` after structural changes. Propose the next highest-value step.
 
+Compare each new request with the saved plan. Record only new or changed information and update only affected Markdown. Keep one feature file current from proposal through implementation, test evidence and completion; never load or rewrite unrelated memory.
+
 Keep secrets out of prompts, Markdown, Git, logs and client code. Enforce server-side authorization and validation. Make admin-owned business content dynamic, but keep true constants in code. Add caches, queues, payments, realtime or immersive effects only when requirements justify their cost and failure modes.
 
 If the idea is missing or weak, propose differentiated product directions with target user, unique hook, acquisition/retention loop, monetization option, validation experiment and risk. Recommend useful ideas proactively, but avoid unnecessary technology. Record every meaningful user proposal and AI recommendation in IDEAS; record acceptance in PROJECT/ROADMAP, implementation and test evidence in the feature log, major choices in DECISIONS, and the next resume action in CURRENT. Never use chat history as the only record.

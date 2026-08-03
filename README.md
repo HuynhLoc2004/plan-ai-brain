@@ -8,16 +8,17 @@ A local, token-efficient memory and planning layer for Codex, Claude, Gemini and
 npm install --save-dev plan-ai-brain
 ```
 
-Installation automatically creates the project-local AI instructions and brain memory without overwriting existing files. Start a new AI task/session in the repository and send:
+Installation automatically creates only the universal entry instruction and brain memory. It does not install every AI adapter. Start a new AI task/session in the repository and send:
 
 ```text
 1
 ```
 
-The AI must interpret it as “activate or resume Project Brain.” If lifecycle scripts are disabled, initialize manually with `npx plan-ai-brain` and choose `1`. For automation:
+The AI interprets it as “activate or resume Project Brain,” asks which AI/model you use, then installs only its matching adapter. If lifecycle scripts are disabled, initialize manually with `npx plan-ai-brain` and choose `1`. For automation:
 
 ```bash
 npx plan-ai-brain init --yes --name "your-name" --role developer
+npx plan-ai-brain configure --ai codex --model "your-model"
 ```
 
 Then tell the coding agent: `Read AGENTS.md and start/resume the project brain.`
