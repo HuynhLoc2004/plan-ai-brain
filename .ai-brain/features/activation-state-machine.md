@@ -48,3 +48,4 @@ Classification uses existing compact Markdown fields. Git metadata and commit su
 
 - 2026-08-03: Implemented activation state classification, session checkpoints and safe remote freshness workflow.
 - 2026-08-03: Initial test caught missing state-machine text in the npm template; fixed the packaging gap. Final verification passed: 3/3 tests, syntax, sync, doctor and npm package dry-run.
+- 2026-08-03: Committed implementation as `d07ae93` (`feat: add activation and Git freshness states`). Push/PR remains pending because no remote is configured.

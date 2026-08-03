@@ -2,13 +2,13 @@
 
 - Last session started: 2026-08-03
 - Last session completed: in progress (activation state machine verified)
-- Last completed feature/milestone: Vietnamese-first activation merged locally into develop
-- Last local commit: `efede4b` merge: Vietnamese-first activation
+- Last completed feature/milestone: Activation state machine and Git freshness verified and committed
+- Last local commit: `d07ae93` feat: add activation and Git freshness states
 - Last remote fetch: never
 - Remote: none configured
 - Upstream branch: none
 - Remote changes since last session: unavailable without remote
-- Worktree at checkpoint: verified changes ready to commit
+- Worktree at checkpoint: clean after implementation commit; memory checkpoint update pending
 
 ## Resume and synchronization policy
 
