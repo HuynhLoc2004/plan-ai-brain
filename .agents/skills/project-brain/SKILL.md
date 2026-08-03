@@ -10,6 +10,7 @@ description: Initialize, plan, resume, implement, test, secure, coordinate, or d
 3. Open only indexed memory and source relevant to the task. For existing code, verify from CODEBASE → manifests → routes → direct dependencies → tests. Do not rescan everything by default.
    For a large repository, expand one dependency layer at a time only when saved evidence is insufficient. Summarize verified stable flows, contracts and module responsibilities in the feature file or ARCHITECTURE so later sessions do not rediscover them.
 4. Confirm contributor, feature and branch. Ask only questions that change scope, safety, architecture, cost or acceptance; recommend a default when possible.
+   When setup is needed, inspect manifests/lockfiles/runtime first, choose the simplest maintained environment, install required dependencies project-locally, and verify install → start → smoke test. Use Docker only when reproducibility, native dependencies or multiple services justify it. Record exact commands and decisions in ENVIRONMENT. Guide beginners in plain language.
 5. Create/update one feature file with owner, scope, criteria, flow, contracts, security, algorithm, tests and concise work log.
 6. Implement the smallest vertical slice; verify relevant types, lint, build, tests, responsive/accessibility states, security, performance and rollback.
 7. Update feature memory, CURRENT, ROADMAP, DECISIONS and run `sync` after structural changes. Propose the next highest-value step.
@@ -17,5 +18,7 @@ description: Initialize, plan, resume, implement, test, secure, coordinate, or d
 Compare each new request with the saved plan. Record only new or changed information and update only affected Markdown. Keep one feature file current from proposal through implementation, test evidence and completion; never load or rewrite unrelated memory.
 
 Keep secrets out of prompts, Markdown, Git, logs and client code. Enforce server-side authorization and validation. Make admin-owned business content dynamic, but keep true constants in code. Add caches, queues, payments, realtime or immersive effects only when requirements justify their cost and failure modes.
+
+Redact secrets, tokens, authorization/cookie headers, passwords and sensitive user data from logs/errors; never dump environment variables or request bodies by default. Set measurable UI performance budgets and verify heavy visuals on slow networks and low-end devices.
 
 If the idea is missing or weak, propose differentiated product directions with target user, unique hook, acquisition/retention loop, monetization option, validation experiment and risk. Recommend useful ideas proactively, but avoid unnecessary technology. Record every meaningful user proposal and AI recommendation in IDEAS; record acceptance in PROJECT/ROADMAP, implementation and test evidence in the feature log, major choices in DECISIONS, and the next resume action in CURRENT. Never use chat history as the only record.

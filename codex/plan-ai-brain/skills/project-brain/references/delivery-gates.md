@@ -1,5 +1,9 @@
 # Delivery gates
 
+## Environment and dependencies
+
+Inspect manifests, lockfiles, runtime-version files and required services. Prefer the existing package manager and project-local installs. For greenfield work, choose the smallest maintained stack that satisfies product and deployment constraints. Use Docker only when reproducibility, multi-service orchestration, native dependencies or CI parity justify it. Verify install, startup, smoke test, test and build; record exact commands in ENVIRONMENT. Review new dependencies for maintenance, license, vulnerabilities, duplication and client/runtime cost.
+
 ## Architecture
 
 Choose the simplest design meeting verified scale, reliability, team and cost constraints. Separate user-facing, admin and privileged service boundaries. Define schemas, API errors, pagination, idempotency, migration and rollback. Cache requires ownership, TTL/invalidation and stale behavior; queues require retries, backoff, idempotency and dead-letter handling.
@@ -8,9 +12,13 @@ Choose the simplest design meeting verified scale, reliability, team and cost co
 
 Threat-model assets, actors, trust boundaries and abuse cases. Verify server-side object/function authorization, secret handling, injection/XSS/CSRF/CORS, upload safety, session/token lifecycle, rate limits, audit trails, webhook signatures, dependency risks, encryption, retention, backups and recovery. Treat AI prompt/tool inputs as untrusted and constrain tool permissions and output sinks.
 
+Use structured allowlisted logging with redaction for secrets, tokens, cookies, authorization headers, passwords and sensitive user data. Never log complete environment variables or request bodies by default. Keep privileged keys server-side; when clients require direct access, issue short-lived scoped credentials.
+
 ## UX and performance
 
 Derive an original concept from product meaning, then define tokens and component states. Validate keyboard, touch, focus, contrast, screen readers, reduced motion, loading/error/empty states and localization. Budget JavaScript, images, fonts, layout shifts and interaction latency. Progressive-enhance costly 3D or motion with a stable fast fallback.
+
+Verify the experience on slow networks and representative low-end mobile/desktop hardware. Use route/feature code splitting, responsive media, lazy loading, request cancellation and list virtualization where measured needs justify them; profile before optimizing.
 
 ## Quality and release
 
