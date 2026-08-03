@@ -45,3 +45,4 @@ Assert generated ENVIRONMENT contains native-vs-Docker decision guidance, beginn
 
 - 2026-08-03: Added environment router/template, beginner setup workflow, dependency/Docker decision rules, UI performance budgets and secret-safe logging guidance.
 - 2026-08-03: Verification passed: 3/3 automated tests, Node syntax checks, codebase sync, brain doctor and npm package dry-run.
+- 2026-08-03: Committed implementation as `a5d4cd0` (`feat: guide beginner-friendly secure setup`). Push/PR remains pending because no remote is configured.
