@@ -1,7 +1,7 @@
 # Codebase snapshot
 
-Updated: 2026-08-07T04:00:19.565Z
-Fingerprint: `af41979dc3aeed38`
+Updated: 2026-08-07T04:07:46.712Z
+Fingerprint: `4fac53b23c1b539f`
 Mode: existing project
 
 ## Resume protocol
@@ -10,7 +10,7 @@ Read this snapshot before source. For a task, open only its feature file, the li
 
 ## Inventory
 
-- Files indexed: 42
+- Files indexed: 45
 - Source files: 7
 - Tests: 1
 - Languages by extension: mjs=7

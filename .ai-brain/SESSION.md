@@ -1,14 +1,14 @@
 # Work session checkpoint
 
 - Last session started: 2026-08-03
-- Last session completed: 2026-08-07T11:00:26+07:00 (token-task-reporting verified)
-- Last completed feature/milestone: Token-budgeted Vietnamese task reporting committed
-- Last local commit: `f844dfb` feat: add token-budgeted Vietnamese task reports
+- Last session completed: 2026-08-07T11:07:47+07:00 (creative-motion-ui verified)
+- Last completed feature/milestone: Creative motion UI guardrails committed
+- Last local commit: `592cf54` feat: add creative motion UI guardrails
 - Last remote fetch: never
 - Remote: none configured
 - Upstream branch: none
 - Remote changes since last session: unavailable without remote
-- Worktree at checkpoint: source clean after implementation commit; reporting checkpoint pending
+- Worktree at checkpoint: source clean after UI implementation commit; reporting checkpoint pending
 
 ## Resume and synchronization policy
 
