@@ -3,7 +3,7 @@
 | Task | Feature MD | Người thực hiện | Branch | Context budget | Bắt đầu | Kết thúc | Trạng thái | Test/evidence |
 |---|---|---|---|---|---|---|---|---|
 | token-task-reporting | features/token-task-reporting.md | Huynh Tan Loc | feat/huynh-tan-loc/token-task-reporting | vừa: ≤12 source files | 2026-08-07T10:59:35+07:00 | 2026-08-07T11:00:47+07:00 | committed | `f844dfb`; 3/3 test; syntax, sync, doctor, pack pass |
-| creative-motion-ui | features/creative-motion-ui.md | Huynh Tan Loc | feat/huynh-tan-loc/creative-motion-ui | vừa: ≤12 source files | 2026-08-07T11:05:46+07:00 | 2026-08-07T11:07:47+07:00 | verified | 3/3 test; syntax, sync, doctor, pack pass |
+| creative-motion-ui | features/creative-motion-ui.md | Huynh Tan Loc | feat/huynh-tan-loc/creative-motion-ui | vừa: ≤12 source files | 2026-08-07T11:05:46+07:00 | 2026-08-07T11:08:08+07:00 | committed | `592cf54`; 3/3 test; syntax, sync, doctor, pack pass |
 
 ## Quy tắc tiết kiệm token
 
