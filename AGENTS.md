@@ -12,6 +12,12 @@ If the user's message is exactly `1` (ignoring whitespace), interpret it as: **a
 
 If the brain is uninitialized, run `npx plan-ai-brain init` when project-local writes are authorized; otherwise ask the user to run it.
 
+## Activation state machine
+
+Read CODEBASE mode and PROJECT before discussing Git branches. If no source exists and the brief is still TBD, treat this as a new empty project: ask the user's idea, or propose three strong directions if they have none; update IDEAS/PROJECT and do not create a feature branch yet. If source exists, use the bounded CODEBASE map to build a plan aligned with that code and open only relevant modules. Only after the project/feature is accepted should you synchronize Git and create/resume a work branch.
+
+Before implementation after a break, read SESSION, inspect Git status/branch/remote/upstream and fetch when a remote exists. Pull only with `--ff-only` on a clean tracking branch. Never pull over local changes or conceal divergence. Update develop before new feature work; for resumed feature branches, compare with origin/develop, report changes since the last checkpoint, integrate safely according to GIT.md, retest and update SESSION.
+
 <!-- plan-ai-runtime-contract:start -->
 ## Project Brain runtime contract
 

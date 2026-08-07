@@ -25,3 +25,7 @@ Identify the contributor and current work before assigning a feature. Check TEAM
 4. Direct dependencies and contracts
 5. Tests and configuration
 6. Wider search only when evidence is insufficient
+
+## Session freshness
+
+Use SESSION timestamps to bound Git inspection, not source reading. Before code work, inspect status/current branch/remote/upstream and fetch if a remote exists. Fast-forward pull only a clean tracking branch. For new work, update develop then branch. For resumed work, compare the feature with origin/develop and summarize commits since the last completed checkpoint; integrate safely and retest. If no remote exists, continue discovery and request its URL only when collaboration or push becomes relevant.
