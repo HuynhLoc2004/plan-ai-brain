@@ -8,6 +8,7 @@
 - Replace stale facts instead of accumulating contradictory prose. Keep DECISIONS append-only.
 - Mark `confirmed`, `inferred`, or `TBD` where ambiguity matters.
 - Log every meaningful user proposal and AI recommendation in IDEAS, including its status and reason. Mirror accepted work into PROJECT/ROADMAP and its feature file.
+- Before substantive work or response, run a trace gate: persist any new/changed/rejected/deferred idea immediately; update the matching entry for clarifications and never rely on a later end-of-task summary.
 
 ## Question policy
 

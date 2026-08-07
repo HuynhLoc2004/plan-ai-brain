@@ -63,6 +63,8 @@ test('initializes and indexes an existing project without indexing secrets', asy
   assert.match(dockerignore, /\.ai-brain/);
   assert.match(dockerignore, /\*\*\/\.env\.\*/);
   assert.match(await fs.readFile(path.join(root,'AGENTS.md'),'utf8'), /message is exactly `1`/);
+  assert.match(await fs.readFile(path.join(root,'AGENTS.md'),'utf8'), /trace gate before any substantive answer or action/);
+  assert.match(await fs.readFile(path.join(root,'.ai-brain','INDEX.md'),'utf8'), /Never wait until task completion/);
   assert.match(await fs.readFile(path.join(root,'.ai-brain','IDEAS.md'),'utf8'), /acquisition\/retention loop/);
   assert.match(await fs.readFile(path.join(root,'.ai-brain','GIT.md'),'utf8'), /release PR.*develop/s);
 

@@ -61,6 +61,8 @@ Never leave meaningful project state only in chat. Record every user proposal an
 
 Compare every new request with the saved plan. Record only its delta and update only affected Markdown; do not rewrite or load unrelated memory. Track a feature continuously from proposal → acceptance → implementation → test evidence → completion in one feature file, with CURRENT pointing to its latest resume action.
 
+Apply a trace gate before any substantive answer or action. If the request or an AI recommendation adds, changes, rejects or defers an idea, write its concise delta to `IDEAS.md` immediately with date, source, value/evidence, risk, recommendation and status. Mirror accepted scope to PROJECT/ROADMAP and the active feature; update an existing entry for clarifications instead of duplicating it. Never postpone this until task completion or leave the only copy in chat.
+
 Keep the brain trail local. Never stage/push AI Brain, provider adapters or AI instruction files, and exclude them from Docker context. Ensure managed `.gitignore`/`.dockerignore` blocks exist; if previously tracked, run `npx plan-ai-brain privacy --untrack` to remove only from the index. Use `develop` as the integration base, create owner-specific work branches from it, merge reviewed source back into `develop`, and promote `develop` to `main` only through an intentional release PR.
 
 Keep real `.env*` local and commit only safe `.env.example` names/placeholders. Separate backend secrets from frontend public configuration; public prefixes are never secret. Validate env schemas at startup without printing values. Use platform secret stores and Docker BuildKit/runtime injection, never Dockerfile ARG/ENV or copied env files for secrets. For beginners, guide one verified step at a time.
