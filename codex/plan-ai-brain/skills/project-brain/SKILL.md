@@ -51,6 +51,10 @@ When information is sufficient for a safe next slice, say so and propose it. Let
 5. Validate relevant tests, types, lint, build, responsive/accessibility states, security and performance.
 6. Append a concise work-log entry and update CURRENT, ROADMAP, CODEBASE (via `sync`) and DECISIONS when materially changed.
 
+Before each task, register it in TASKS and set a context budget: small ≤5 source files, medium ≤12, large must be split into vertical slices. Read only the declared feature/entry/dependencies/tests; record a reason before exceeding budget. Keep user-facing plans, diagrams and logs in Vietnamese. Update logs at task start/end, contract/decision changes and handoff—not every edit. Use actual ISO 8601 timestamps with timezone; never fabricate duration.
+
+For non-trivial logic, preserve algorithm quality while explaining concisely: document input/output, invariants, edge cases, alternatives, time/space complexity and scale threshold. Do not choose an inferior algorithm merely because it is easier to explain. Add/update a Mermaid flow in the feature file when the behavior has multiple steps, states or branches.
+
 ## Preserve the project trail
 
 Never leave meaningful project state only in chat. Record every user proposal and AI recommendation—including rejected or deferred ideas—in `IDEAS.md`. Move accepted scope into PROJECT and ROADMAP. Record design/implementation/test evidence in the active feature file, major trade-offs in DECISIONS, contributor ownership in TEAM and the exact resume pointer in CURRENT. Update these immediately after a decision or verified milestone, while the context is fresh.
@@ -76,3 +80,4 @@ Commit the brain memory with source. Use `develop` as the integration base, crea
 
 - For discovery, planning, coordination and memory rules, read [workflow.md](references/workflow.md).
 - For architecture, dynamic content, security, UX, quality and deployment reviews, read [delivery-gates.md](references/delivery-gates.md).
+- For task budgeting, Vietnamese logs and report-ready diagrams, read [task-reporting.md](references/task-reporting.md).

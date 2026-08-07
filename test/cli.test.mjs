@@ -41,6 +41,14 @@ test('initializes and indexes an existing project without indexing secrets', asy
   assert.match(session, /fetch first/);
   assert.match(session, /fast-forward-only pull/);
   assert.match(session, /not before initial idea discovery/);
+  const tasks = await fs.readFile(path.join(root,'.ai-brain','TASKS.md'),'utf8');
+  assert.match(tasks, /Task nhỏ: tối đa 5 source files/);
+  assert.match(tasks, /Không đọc toàn bộ thư mục/);
+  const featureTemplate = await fs.readFile(path.join(root,'.ai-brain','features','_TEMPLATE.md'),'utf8');
+  assert.match(featureTemplate, /```mermaid/);
+  assert.match(featureTemplate, /Time complexity/);
+  assert.match(featureTemplate, /Không chọn thuật toán kém/);
+  assert.match(featureTemplate, /ISO 8601 \+ timezone/);
   assert.match(await fs.readFile(path.join(root,'AGENTS.md'),'utf8'), /message is exactly `1`/);
   assert.match(await fs.readFile(path.join(root,'.ai-brain','IDEAS.md'),'utf8'), /acquisition\/retention loop/);
   assert.match(await fs.readFile(path.join(root,'.ai-brain','GIT.md'),'utf8'), /release PR.*develop/s);

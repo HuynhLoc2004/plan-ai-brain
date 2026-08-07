@@ -10,6 +10,7 @@
 - [x] Add beginner-friendly environment, dependency, Docker, UX-performance and safe-logging guidance
 - [x] Add persistent Vietnamese-first activation and language override
 - [x] Add activation state machine and session-aware Git freshness checks
+- [x] Add per-task context budgets and Vietnamese report-ready feature logs/flows
 
 ## Next
 

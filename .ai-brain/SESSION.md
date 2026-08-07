@@ -1,14 +1,14 @@
 # Work session checkpoint
 
 - Last session started: 2026-08-03
-- Last session completed: in progress (Project Brain resumed; code index synchronized and doctor passed)
-- Last completed feature/milestone: Activation state machine and Git freshness verified and committed
-- Last local commit: `d07ae93` feat: add activation and Git freshness states
+- Last session completed: 2026-08-07T11:00:26+07:00 (token-task-reporting verified)
+- Last completed feature/milestone: Token-budgeted Vietnamese task reporting committed
+- Last local commit: `f844dfb` feat: add token-budgeted Vietnamese task reports
 - Last remote fetch: never
 - Remote: none configured
 - Upstream branch: none
 - Remote changes since last session: unavailable without remote
-- Worktree at checkpoint: source clean at commit `1f61b49`; `.ai-brain/CODEBASE.md`, CURRENT and SESSION updated by resume verification
+- Worktree at checkpoint: source clean after implementation commit; reporting checkpoint pending
 
 ## Resume and synchronization policy
 
