@@ -25,7 +25,7 @@ npx plan-ai-brain configure --ai codex --model "your-model"
 
 Then tell the coding agent: `Read AGENTS.md and start/resume the project brain.`
 
-Commands: `init`, `sync`, `status`, `doctor`. AI Brain files are committed with source so every plan, decision, test result and handoff travels with the project. The default flow is work branch → `develop` → gated release PR → `main`.
+Commands: `init`, `configure`, `privacy`, `sync`, `status`, `doctor`. AI Brain and provider instructions stay local and are automatically excluded from Git and Docker build context. If an older project already tracks them, run `npx plan-ai-brain privacy --untrack`; local files remain. Source follows work branch → `develop` → gated release PR → `main`.
 
 For beginners, the selected AI inspects the project and machine, recommends one setup, installs required project-local dependencies when authorized, and verifies install/start/smoke-test commands. Docker is recommended only when it improves reproducibility or multi-service development; environment decisions are saved in `.ai-brain/ENVIRONMENT.md`.
 

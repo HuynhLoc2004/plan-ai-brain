@@ -15,7 +15,7 @@ Ask only when the answer changes scope, architecture, safety, ownership, cost or
 
 ## Collaboration and Git
 
-Identify the contributor and current work before assigning a feature. Check TEAM for overlap. Use `develop` as the base and prefer `feat/<owner>/<feature>` or `fix/<owner>/<issue>`. Merge reviewed work into `develop`; promote `develop` to `main` only for a gated release. Commit AI memory with source and update it before every commit/push/PR/merge. Recommend safe commands from actual repository state; never assume a clean worktree or advise destructive Git operations.
+Identify the contributor and current work before assigning a feature. Check TEAM for overlap. Use `develop` as the base and prefer `feat/<owner>/<feature>` or `fix/<owner>/<issue>`. Merge reviewed work into `develop`; promote `develop` to `main` only for a gated release. Update AI memory locally before every commit/push/PR/merge, but never stage, push or copy it into Docker; stage only product source and explicitly approved documentation. Recommend safe commands from actual repository state; never assume a clean worktree or advise destructive Git operations.
 
 ## Existing-project evidence order
 

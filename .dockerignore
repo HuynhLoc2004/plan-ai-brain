@@ -1,0 +1,17 @@
+<!-- plan-ai-private-build-context:start -->
+.git
+.ai-brain
+.agents
+.claude
+.gemini
+AGENTS.md
+CLAUDE.md
+GEMINI.md
+**/.env
+**/.env.*
+!**/.env.example
+!**/.env.*.example
+node_modules
+coverage
+*.log
+<!-- plan-ai-private-build-context:end -->

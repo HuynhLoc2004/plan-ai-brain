@@ -37,6 +37,8 @@ test('initializes and indexes an existing project without indexing secrets', asy
   assert.match(environment, /Docker\/devcontainer when reproducibility/);
   assert.match(environment, /install → start → smoke test/);
   assert.match(environment, /license, release health, vulnerabilities/);
+  assert.match(environment, /Frontend-prefixed variables/);
+  assert.match(environment, /BuildKit secret mounts/);
   const session = await fs.readFile(path.join(root,'.ai-brain','SESSION.md'),'utf8');
   assert.match(session, /fetch first/);
   assert.match(session, /fast-forward-only pull/);
@@ -54,6 +56,12 @@ test('initializes and indexes an existing project without indexing secrets', asy
   assert.match(design, /Do not install all of them/);
   assert.match(design, /missing images/);
   assert.match(design, /reduced-motion\/static fallback/i);
+  const gitignore = await fs.readFile(path.join(root,'.gitignore'),'utf8');
+  assert.match(gitignore, /\.ai-brain\//);
+  assert.match(gitignore, /!\*\*\/\.env\.example/);
+  const dockerignore = await fs.readFile(path.join(root,'.dockerignore'),'utf8');
+  assert.match(dockerignore, /\.ai-brain/);
+  assert.match(dockerignore, /\*\*\/\.env\.\*/);
   assert.match(await fs.readFile(path.join(root,'AGENTS.md'),'utf8'), /message is exactly `1`/);
   assert.match(await fs.readFile(path.join(root,'.ai-brain','IDEAS.md'),'utf8'), /acquisition\/retention loop/);
   assert.match(await fs.readFile(path.join(root,'.ai-brain','GIT.md'),'utf8'), /release PR.*develop/s);
@@ -93,6 +101,30 @@ test('postinstall bootstraps the install target so message 1 has meaning', async
   assert.match(result.stdout, /Start a new AI task and send `1`/);
   assert.equal(await fileExists(path.join(root, 'CLAUDE.md')), false);
   assert.equal(await fileExists(path.join(root, '.agents', 'skills', 'project-brain', 'SKILL.md')), false);
+});
+
+test('privacy untracks private AI and env files without deleting local copies', async (t) => {
+  const root = await fs.mkdtemp(path.join(os.tmpdir(), 'plan-ai-privacy-'));
+  t.after(() => fs.rm(root, { recursive: true, force: true }));
+  await fs.mkdir(path.join(root, '.ai-brain'), { recursive: true });
+  await fs.writeFile(path.join(root, '.ai-brain', 'PROJECT.md'), '# private plan');
+  await fs.writeFile(path.join(root, 'AGENTS.md'), '# private instructions');
+  await fs.writeFile(path.join(root, '.env'), 'SECRET=private');
+  await fs.writeFile(path.join(root, '.env.example'), 'SECRET=');
+  await fs.writeFile(path.join(root, 'app.js'), 'export default true;');
+  assert.equal(spawnSync('git', ['init'], { cwd: root, encoding: 'utf8' }).status, 0);
+  assert.equal(spawnSync('git', ['add', '-f', '.'], { cwd: root, encoding: 'utf8' }).status, 0);
+
+  const result = spawnSync(process.execPath, [cli, 'privacy', '--root', root, '--untrack'], { encoding: 'utf8' });
+  assert.equal(result.status, 0, result.stderr);
+  assert.match(result.stdout, /local files were kept/);
+  const tracked = spawnSync('git', ['ls-files'], { cwd: root, encoding: 'utf8' }).stdout;
+  assert.doesNotMatch(tracked, /\.ai-brain|AGENTS\.md|^\.env$/m);
+  assert.match(tracked, /^\.env\.example$/m);
+  assert.match(tracked, /^app\.js$/m);
+  assert.equal(await fileExists(path.join(root, '.ai-brain', 'PROJECT.md')), true);
+  assert.equal(await fileExists(path.join(root, 'AGENTS.md')), true);
+  assert.equal(await fileExists(path.join(root, '.env')), true);
 });
 
 async function fileExists(file) {
