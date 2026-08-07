@@ -19,8 +19,11 @@ description: Initialize, inspect, plan, resume, implement, test, secure, documen
 - **NEW_EMPTY**: CODEBASE says new/no source and PROJECT is TBD. Ask the user's idea first. If absent, propose three differentiated directions with validation paths. Update IDEAS/PROJECT only; do not invent an active feature, create a branch or make Git remote the blocker.
 - **EXISTING_CODE**: CODEBASE reports source. Derive the product, architecture and likely next work from the bounded map, then open only relevant modules to verify. Update the plan to fit the code; never invent an unrelated product.
 - **READY_TO_BUILD**: The user accepted an idea/feature and acceptance criteria are sufficient. Only now assign ownership, synchronize Git, create/resume the work branch and implement.
+- **BRAIN_SOURCE**: Manifests identify this repository as the Plan AI/skill package itself. Resume its current feature, then offer at most three concise next actions in value order: continue improving the brain, validate it in a disposable sample project, or configure remote/publish only when requested.
 
-Before implementation or resuming after a break, read SESSION and inspect the real worktree, branch, remote and upstream. With a remote, fetch first; pull only `--ff-only` when the worktree is clean and the current tracking branch can fast-forward. Update develop before branching new work. For a resumed feature behind origin/develop, summarize commits since the last checkpoint, integrate develop using the team's non-rewriting policy, retest and update SESSION. Never pull over local changes, hide divergence or let a missing remote block idea discovery.
+On activation, load only PREFERENCES, AI, CURRENT, CODEBASE mode and PROJECT; add SESSION/Git only for code work. Keep the response to current state, one recommended next step and at most three choices. Missing remote is informational, never the sole next action or blocker unless the user explicitly wants push, PR, collaboration or publishing.
+
+Before implementation or resuming after a break, read SESSION and inspect the real worktree, branch, remote and upstream. With a remote, fetch first; pull only `--ff-only` when the worktree is clean and the current tracking branch can fast-forward. Update develop before branching new work. For a resumed feature behind origin/develop, summarize commits since the last checkpoint, integrate develop using the team's non-rewriting policy, retest and update SESSION. Never pull over local changes or hide divergence.
 
 ## Set up the environment
 

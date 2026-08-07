@@ -30,3 +30,7 @@ Identify the contributor and current work before assigning a feature. Check TEAM
 ## Session freshness
 
 Use SESSION timestamps to bound Git inspection, not source reading. Before code work, inspect status/current branch/remote/upstream and fetch if a remote exists. Fast-forward pull only a clean tracking branch. For new work, update develop then branch. For resumed work, compare the feature with origin/develop and summarize commits since the last completed checkpoint; integrate safely and retest. If no remote exists, continue discovery and request its URL only when collaboration or push becomes relevant.
+
+## Activation output
+
+Classify before recommending: empty project → ask/propose ideas; existing code → continue from the bounded map; existing memory → resume its pointer; Plan AI package source → offer brain improvement or disposable-project validation. Report missing remote only as optional context unless push/PR/publish was requested. Prefer one recommended action and no more than three short choices.
