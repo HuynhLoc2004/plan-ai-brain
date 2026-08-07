@@ -1,14 +1,14 @@
 # Work session checkpoint
 
 - Last session started: 2026-08-03
-- Last session completed: in progress (activation state machine verified)
+- Last session completed: in progress (Project Brain resumed; code index synchronized and doctor passed)
 - Last completed feature/milestone: Activation state machine and Git freshness verified and committed
 - Last local commit: `d07ae93` feat: add activation and Git freshness states
 - Last remote fetch: never
 - Remote: none configured
 - Upstream branch: none
 - Remote changes since last session: unavailable without remote
-- Worktree at checkpoint: clean after implementation commit; memory checkpoint update pending
+- Worktree at checkpoint: source clean at commit `1f61b49`; `.ai-brain/CODEBASE.md`, CURRENT and SESSION updated by resume verification
 
 ## Resume and synchronization policy
 
