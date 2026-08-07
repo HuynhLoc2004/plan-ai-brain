@@ -11,6 +11,7 @@
 - [x] Add persistent Vietnamese-first activation and language override
 - [x] Add activation state machine and session-aware Git freshness checks
 - [x] Add per-task context budgets and Vietnamese report-ready feature logs/flows
+- [x] Add product-specific creative motion UI, library selection and visual integrity guardrails
 
 ## Next
 

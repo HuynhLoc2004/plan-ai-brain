@@ -19,6 +19,7 @@ Read this file first; then open only what the task needs.
 | Branch, commit, PR and release workflow | [GIT.md](GIT.md) |
 | Security, privacy and abuse controls | [SECURITY.md](SECURITY.md) |
 | UX, responsive behavior and visual system | [UX.md](UX.md) |
+| Creative direction, motion language and UI asset QA | [DESIGN.md](DESIGN.md) |
 | Testing and release gates | [QUALITY.md](QUALITY.md) |
 | Deployment and operations | [DEPLOYMENT.md](DEPLOYMENT.md) |
 | Why major choices were made | [DECISIONS.md](DECISIONS.md) |

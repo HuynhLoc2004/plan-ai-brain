@@ -74,6 +74,8 @@ Commit the brain memory with source. Use `develop` as the integration base, crea
 - Propose payments only when paid value is credible. Clarify country/currency, pricing model, refunds, tax/compliance, webhooks and provider trade-offs before implementation.
 - Design a distinctive responsive visual system suited to the product. Use immersive/3D/motion only when it improves comprehension and retains accessible, reduced-motion, low-end fallbacks.
 - Set measurable JavaScript/asset/Core Web Vitals/interaction budgets. Lazy-load heavy UI, split by route/feature, optimize media, cancel stale requests and verify on slow networks and representative low-end devices.
+- Avoid generic AI/template styling. Derive a unique visual metaphor, composition, page-specific layout and signature interaction from the product. Keep semantic color/type/space/depth/motion tokens consistent across pages without cloning one layout everywhere. Verify every form/control/asset state and path.
+- Libraries are allowed project-locally when they improve the result. Choose the smallest compatible set; record maintenance/license/bundle/SSR/tree-shaking/lazy-load costs. Use native CSS/Web Animations for simple motion, a motion library for UI choreography, GSAP for justified timelines, and Three/R3F only for genuine interactive 3D—never install everything by default.
 - Never claim “secure,” “scalable,” or “tested” without evidence and stated limits.
 
 ## Load detailed guidance selectively
@@ -81,3 +83,4 @@ Commit the brain memory with source. Use `develop` as the integration base, crea
 - For discovery, planning, coordination and memory rules, read [workflow.md](references/workflow.md).
 - For architecture, dynamic content, security, UX, quality and deployment reviews, read [delivery-gates.md](references/delivery-gates.md).
 - For task budgeting, Vietnamese logs and report-ready diagrams, read [task-reporting.md](references/task-reporting.md).
+- For UI concept, motion/3D, library selection, asset integrity and visual QA, read [experience-design.md](references/experience-design.md) only on UI tasks.

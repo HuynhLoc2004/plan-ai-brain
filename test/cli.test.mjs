@@ -49,6 +49,11 @@ test('initializes and indexes an existing project without indexing secrets', asy
   assert.match(featureTemplate, /Time complexity/);
   assert.match(featureTemplate, /Không chọn thuật toán kém/);
   assert.match(featureTemplate, /ISO 8601 \+ timezone/);
+  const design = await fs.readFile(path.join(root,'.ai-brain','DESIGN.md'),'utf8');
+  assert.match(design, /Do not default to the same centered hero/);
+  assert.match(design, /Do not install all of them/);
+  assert.match(design, /missing images/);
+  assert.match(design, /reduced-motion\/static fallback/i);
   assert.match(await fs.readFile(path.join(root,'AGENTS.md'),'utf8'), /message is exactly `1`/);
   assert.match(await fs.readFile(path.join(root,'.ai-brain','IDEAS.md'),'utf8'), /acquisition\/retention loop/);
   assert.match(await fs.readFile(path.join(root,'.ai-brain','GIT.md'),'utf8'), /release PR.*develop/s);
