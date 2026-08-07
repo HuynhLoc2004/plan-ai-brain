@@ -2,9 +2,9 @@
 
 - Contributor: Huynh Tan Loc
 - Role: creator
-- Active feature: activation-state-machine
-- Branch: feat/huynh-tan-loc/activation-state-machine
-- Status: committed locally; awaiting remote/PR
+- Active feature: token-task-reporting
+- Branch: feat/huynh-tan-loc/token-task-reporting
+- Status: đã kiểm chứng; sẵn sàng commit
 - Last verified: 2026-08-03T10:35:48.0674719+07:00
-- Next action: Configure remote, push this feature branch, and open a PR into develop
+- Next action: Commit tính năng token-task-reporting cùng memory
 - Blockers: Push requires a configured Git remote

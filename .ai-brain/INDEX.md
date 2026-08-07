@@ -8,6 +8,7 @@ Read this file first; then open only what the task needs.
 | Selected AI/model and installed adapter | [AI.md](AI.md) |
 | User-facing language and communication style | [PREFERENCES.md](PREFERENCES.md) |
 | Last work session and Git synchronization | [SESSION.md](SESSION.md) |
+| Task registry, token budget and report status | [TASKS.md](TASKS.md) |
 | Local tools, package manager and run commands | [ENVIRONMENT.md](ENVIRONMENT.md) |
 | Product goals, users, scale, constraints | [PROJECT.md](PROJECT.md) |
 | Existing code map and stack | [CODEBASE.md](CODEBASE.md) |
