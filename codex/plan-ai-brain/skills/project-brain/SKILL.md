@@ -88,5 +88,6 @@ Keep the brain trail local. Never stage/push AI Brain, provider adapters or AI i
 
 - For discovery, planning, coordination and memory rules, read [workflow.md](references/workflow.md).
 - For architecture, dynamic content, security, UX, quality and deployment reviews, read [delivery-gates.md](references/delivery-gates.md).
+- For greenfield stack selection or admin-managed pages/content, read [dynamic-admin.md](references/dynamic-admin.md).
 - For task budgeting, Vietnamese logs and report-ready diagrams, read [task-reporting.md](references/task-reporting.md).
 - For UI concept, motion/3D, library selection, asset integrity and visual QA, read [experience-design.md](references/experience-design.md) only on UI tasks.

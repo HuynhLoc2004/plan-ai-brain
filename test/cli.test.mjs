@@ -15,6 +15,11 @@ test('keeps the always-loaded Codex skill within its token-oriented word budget'
   assert.match(skill, /Load detailed guidance selectively/);
   assert.match(skill, /load experience-design/);
   assert.match(skill, /load delivery-gates/);
+  assert.match(skill, /dynamic-admin\.md/);
+  const dynamicAdmin = await fs.readFile(path.resolve('codex/plan-ai-brain/skills/project-brain/references/dynamic-admin.md'), 'utf8');
+  assert.match(dynamicAdmin, /Recommend one maintained, typed stack/);
+  assert.match(dynamicAdmin, /Admins may compose allowlisted block types/);
+  assert.match(dynamicAdmin, /Draft → preview → review → publish\/schedule/);
 });
 
 test('initializes and indexes an existing project without indexing secrets', async (t) => {
@@ -79,6 +84,13 @@ test('initializes and indexes an existing project without indexing secrets', asy
   const security = await fs.readFile(path.join(root,'.ai-brain','SECURITY.md'),'utf8');
   assert.match(security, /Browser exposure gate/);
   assert.match(security, /source maps, Network data and browser storage as public/);
+  assert.match(security, /stored XSS/);
+  const architecture = await fs.readFile(path.join(root,'.ai-brain','ARCHITECTURE.md'),'utf8');
+  assert.match(architecture, /allowlisted page blocks/);
+  assert.match(architecture, /version history\/rollback/);
+  assert.match(architecture, /never arbitrary HTML\/JavaScript\/queries/);
+  const project = await fs.readFile(path.join(root,'.ai-brain','PROJECT.md'),'utf8');
+  assert.match(project, /admin ownership matrix/);
   const quality = await fs.readFile(path.join(root,'.ai-brain','QUALITY.md'),'utf8');
   assert.match(quality, /Browser exposure evidence/);
   assert.match(quality, /Visual integrity evidence/);
