@@ -69,6 +69,12 @@ test('initializes and indexes an existing project without indexing secrets', asy
   const quality = await fs.readFile(path.join(root,'.ai-brain','QUALITY.md'),'utf8');
   assert.match(quality, /Browser exposure evidence/);
   assert.match(quality, /Visual integrity evidence/);
+  assert.match(quality, /Adaptive completion matrix/);
+  assert.match(quality, /sanitized Postman collection/);
+  const deployment = await fs.readFile(path.join(root,'.ai-brain','DEPLOYMENT.md'),'utf8');
+  assert.match(deployment, /production dependencies\/artifacts only/);
+  assert.match(deployment, /fewest managed services/);
+  assert.match(deployment, /speculative savings/);
   const gitignore = await fs.readFile(path.join(root,'.gitignore'),'utf8');
   assert.match(gitignore, /\.ai-brain\//);
   assert.match(gitignore, /!\*\*\/\.env\.example/);
