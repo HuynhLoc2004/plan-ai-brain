@@ -46,6 +46,10 @@ test('initializes and indexes an existing project without indexing secrets', asy
   assert.equal(await fileExists(path.join(root,'CLAUDE.md')), false);
   assert.match(await fs.readFile(path.join(root,'.ai-brain','AI.md'),'utf8'), /Provider: TBD/);
   assert.match(await fs.readFile(path.join(root,'.ai-brain','PREFERENCES.md'),'utf8'), /Language name: Tiếng Việt/);
+  const initialPreferences = await fs.readFile(path.join(root,'.ai-brain','PREFERENCES.md'),'utf8');
+  assert.match(initialPreferences, /at most 20 active one-line bullets/);
+  assert.match(initialPreferences, /same signal across at least two meaningful tasks/);
+  await fs.appendFile(path.join(root,'.ai-brain','PREFERENCES.md'), '\n- Confirmed: keep this learned preference\n');
   assert.match(await fs.readFile(path.join(root,'AGENTS.md'),'utf8'), /Mặc định giao tiếp[\s\S]*Tiếng Việt/);
   const environment = await fs.readFile(path.join(root,'.ai-brain','ENVIRONMENT.md'),'utf8');
   assert.match(environment, /Docker\/devcontainer when reproducibility/);
@@ -117,6 +121,7 @@ test('initializes and indexes an existing project without indexing secrets', asy
   assert.match(await fs.readFile(path.join(root,'.agents','skills','project-brain','SKILL.md'),'utf8'), /Open only indexed memory/);
   assert.match(await fs.readFile(path.join(root,'.ai-brain','AI.md'),'utf8'), /Provider: codex[\s\S]*Model: gpt-test/);
   assert.match(await fs.readFile(path.join(root,'.ai-brain','PREFERENCES.md'),'utf8'), /Language name: English/);
+  assert.match(await fs.readFile(path.join(root,'.ai-brain','PREFERENCES.md'),'utf8'), /Confirmed: keep this learned preference/);
   assert.equal(await fileExists(path.join(root,'CLAUDE.md')), false);
 
   const switched = spawnSync(process.execPath, [cli, 'configure', '--root', root, '--ai', 'claude', '--model', 'claude-test'], { encoding: 'utf8' });

@@ -14,6 +14,10 @@
 
 Ask only when the answer changes scope, architecture, safety, ownership, cost or acceptance. Group closely related questions. Offer a recommended default and why. Useful discovery fields include users, problem, outcomes, projected scale, locale/payment market, content ownership, compliance, timeline and budget.
 
+## Owner adaptation
+
+Use PREFERENCES as a small local owner model, not model training. Confirm explicit stable preferences immediately; infer a pattern only after the same signal appears across two meaningful tasks and label it inferred with minimal dated evidence. Latest explicit correction wins. Keep project-specific scope in IDEAS/PROJECT, never infer sensitive traits or store secrets/private data, and let the user inspect/edit/delete entries. Cap active profile bullets at 20; merge or replace duplicates/stale hypotheses. Adapt suggestions and communication without overriding safety, privacy, evidence, quality or current-project constraints.
+
 ## Collaboration and Git
 
 Identify the contributor and current work before assigning a feature. Check TEAM for overlap. Use `develop` as the base and prefer `feat/<owner>/<feature>` or `fix/<owner>/<issue>`. Merge reviewed work into `develop`; promote `develop` to `main` only for a gated release. Update AI memory locally before every commit/push/PR/merge, but never stage, push or copy it into Docker; stage only product source and explicitly approved documentation. Recommend safe commands from actual repository state; never assume a clean worktree or advise destructive Git operations.
