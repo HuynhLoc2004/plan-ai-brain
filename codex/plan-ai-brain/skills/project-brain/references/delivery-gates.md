@@ -16,6 +16,8 @@ Use structured allowlisted logging with redaction for secrets, tokens, cookies, 
 
 For a new integration secret, add only the canonical variable name, safe placeholder and purpose to the appropriate `.env.example`; keep the real value in an ignored server env file or deployment secret manager. Tell the user where to configure it without asking them to paste it into chat. Validate presence at startup with redacted errors. Use mocks or a disabled integration path before configuration. If exposure is detected, redact, rotate/revoke, assess logs/artifacts/history and clean them through an approved process.
 
+Assume all browser-delivered HTML, JavaScript, source maps, requests/responses and Web Storage are observable in DevTools. After a production build, inspect bundles/source maps, Network payloads/headers and local/session storage for privileged API keys, server secrets, internal credentials, stack traces and sensitive debug data. Explicitly classify unavoidable public client identifiers and restrict them by origin, scope, quota and provider policy. Prefer httpOnly secure same-site session cookies or short-lived scoped credentials; never ship privileged service keys.
+
 For each API endpoint, record actor/authentication, allowed roles, resource ownership, input/output schema, pagination bounds, rate limit, idempotency needs and audit event. Enforce object- and function-level authorization on the server for every request. Use parameterized queries/ORM binding, query timeouts and complexity limits; prevent unbounded filters/sorts, mass assignment, N+1 access and cross-tenant cache/data leakage. Test anonymous, forbidden, invalid, duplicate, oversized and abuse cases. Client route guards never replace server authorization.
 
 ## UX and performance

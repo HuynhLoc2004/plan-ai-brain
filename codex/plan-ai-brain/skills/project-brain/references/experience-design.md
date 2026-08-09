@@ -16,6 +16,8 @@ Use native CSS/Web Animations for lightweight cases; Motion/Framer Motion for co
 
 Use a coherent SVG icon family instead of mixed icons/emoji. Validate image/icon/font paths, aspect ratios, alt text, loading/error fallbacks and theme variants. Test normal, hover, focus-visible, active, disabled, loading, success, error and empty states. Verify forms, keyboard order, touch targets, clipping/overflow, z-index/portals, focus traps, autofill and long/localized content.
 
+Run the production build and exercise every supported route, breakpoint and theme. Require zero app-caused console errors and zero failed font/icon/image requests. Confirm font MIME/CORS/preload/subsetting and fallback behavior; SVG `viewBox`, sizing, currentColor/theme and accessible names; asset base paths under nested routes/CDN; hydration and back/forward/deep-link behavior. Capture a representative visual-regression or screenshot smoke baseline for critical pages and component states.
+
 ## Performance and QA
 
 Set route JS, media/font, LCP, CLS, INP and animation frame-time budgets before implementation. Test mobile/tablet/desktop/ultrawide, low-end hardware, slow network, reduced motion, keyboard/touch, page transitions, deep links, back/forward, refresh and all data states. Record evidence in the feature log; beauty without stable function is a failed acceptance criterion.

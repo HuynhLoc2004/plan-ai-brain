@@ -61,6 +61,14 @@ test('initializes and indexes an existing project without indexing secrets', asy
   assert.match(design, /Do not install all of them/);
   assert.match(design, /missing images/);
   assert.match(design, /reduced-motion\/static fallback/i);
+  assert.match(design, /zero app-caused console errors/);
+  assert.match(design, /visual-regression smoke coverage/);
+  const security = await fs.readFile(path.join(root,'.ai-brain','SECURITY.md'),'utf8');
+  assert.match(security, /Browser exposure gate/);
+  assert.match(security, /source maps, Network data and browser storage as public/);
+  const quality = await fs.readFile(path.join(root,'.ai-brain','QUALITY.md'),'utf8');
+  assert.match(quality, /Browser exposure evidence/);
+  assert.match(quality, /Visual integrity evidence/);
   const gitignore = await fs.readFile(path.join(root,'.gitignore'),'utf8');
   assert.match(gitignore, /\.ai-brain\//);
   assert.match(gitignore, /!\*\*\/\.env\.example/);
