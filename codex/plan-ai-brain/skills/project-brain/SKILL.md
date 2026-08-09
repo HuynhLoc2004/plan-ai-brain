@@ -72,6 +72,8 @@ Keep the brain trail local. Never stage/push AI Brain, provider adapters or AI i
 
 Keep real `.env*` local and commit only safe `.env.example` names/placeholders. Separate backend secrets from frontend public configuration; public prefixes are never secret. Validate env schemas at startup without printing values. Use platform secret stores and Docker BuildKit/runtime injection, never Dockerfile ARG/ENV or copied env files for secrets. For beginners, guide one verified step at a time.
 
+When implementation needs an API key or secret, determine its canonical variable name and server/client scope, add only a safe placeholder and description to the correct `.env.example`, verify ignore rules, and tell the user where to set it in their ignored local env file or deployment secret manager. Never ask for or accept the real value in chat; never read, echo, log, write to memory, fixture, client code or commit it. Build with a mock/disabled integration until configured and mark only credential-dependent verification pending. If a secret is already exposed, redact it, stop propagation and recommend immediate rotation/revocation plus approved history cleanup.
+
 ## Apply engineering guardrails
 
 - Keep secrets out of prompts, Markdown, Git, logs and client bundles. Use environment validation and a secret manager.

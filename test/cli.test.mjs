@@ -71,6 +71,7 @@ test('initializes and indexes an existing project without indexing secrets', asy
   assert.match(await fs.readFile(path.join(root,'AGENTS.md'),'utf8'), /trace gate before any substantive answer or action/);
   assert.match(await fs.readFile(path.join(root,'AGENTS.md'),'utf8'), /NEW_EMPTY, EXISTING_CODE, READY_TO_BUILD or BRAIN_SOURCE/);
   assert.match(await fs.readFile(path.join(root,'AGENTS.md'),'utf8'), /missing remote is optional context/i);
+  assert.match(await fs.readFile(path.join(root,'AGENTS.md'),'utf8'), /Never request, echo, inspect, store or paste the real value/);
   assert.match(await fs.readFile(path.join(root,'.ai-brain','INDEX.md'),'utf8'), /Never wait until task completion/);
   assert.match(await fs.readFile(path.join(root,'.ai-brain','INDEX.md'),'utf8'), /at most three choices/);
   assert.match(await fs.readFile(path.join(root,'.ai-brain','IDEAS.md'),'utf8'), /acquisition\/retention loop/);
@@ -96,6 +97,7 @@ test('initializes and indexes an existing project without indexing secrets', asy
   assert.equal(await fileExists(path.join(root,'.agents','skills','project-brain','SKILL.md')), false);
   assert.equal(await fileExists(path.join(root,'CLAUDE.md')), true);
   assert.equal(await fileExists(path.join(root,'.claude','skills','project-brain','SKILL.md')), true);
+  assert.doesNotMatch(await fs.readFile(path.join(root,'.claude','skills','project-brain','SKILL.md'),'utf8'), /\.agents\/skills/);
   assert.equal(await fileExists(path.join(root,'GEMINI.md')), false);
 });
 
@@ -158,11 +160,14 @@ test('detects backend and full-stack reading surfaces from local metadata', asyn
   const root = await fs.mkdtemp(path.join(os.tmpdir(), 'plan-ai-surfaces-'));
   t.after(() => fs.rm(root, { recursive: true, force: true }));
   await fs.mkdir(path.join(root, 'src', 'server'), { recursive: true });
-  await fs.writeFile(path.join(root, 'src', 'server', 'main.ts'), "import express from 'express'; export const app = express();");
+  await fs.writeFile(path.join(root, 'src', 'server', 'main.ts'), "import express from 'express'; import { z } from 'zod'; const app = express(); app.post('/users', authorize, validate(z.object({})), createUser); export { app };");
   await fs.writeFile(path.join(root, 'package.json'), JSON.stringify({ dependencies: { express: '1.0.0' } }));
   let scan = await scanProject(root);
   assert.equal(scan.surfaces.role, 'backend');
-  assert.match(renderCodebase(scan), /authorization \+ input schema/);
+  const backendMap = renderCodebase(scan);
+  assert.match(backendMap, /authorization \+ input schema/);
+  assert.match(backendMap, /signals=server,auth,validation/);
+  assert.match(backendMap, /http=POST/);
 
   await fs.mkdir(path.join(root, 'src', 'pages'), { recursive: true });
   await fs.writeFile(path.join(root, 'src', 'pages', 'home.tsx'), "import React from 'react'; export default function Home() {}");

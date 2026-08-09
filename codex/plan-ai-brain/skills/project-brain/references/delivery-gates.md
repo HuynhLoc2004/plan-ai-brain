@@ -14,6 +14,8 @@ Threat-model assets, actors, trust boundaries and abuse cases. Verify server-sid
 
 Use structured allowlisted logging with redaction for secrets, tokens, cookies, authorization headers, passwords and sensitive user data. Never log complete environment variables or request bodies by default. Keep privileged keys server-side; when clients require direct access, issue short-lived scoped credentials.
 
+For a new integration secret, add only the canonical variable name, safe placeholder and purpose to the appropriate `.env.example`; keep the real value in an ignored server env file or deployment secret manager. Tell the user where to configure it without asking them to paste it into chat. Validate presence at startup with redacted errors. Use mocks or a disabled integration path before configuration. If exposure is detected, redact, rotate/revoke, assess logs/artifacts/history and clean them through an approved process.
+
 For each API endpoint, record actor/authentication, allowed roles, resource ownership, input/output schema, pagination bounds, rate limit, idempotency needs and audit event. Enforce object- and function-level authorization on the server for every request. Use parameterized queries/ORM binding, query timeouts and complexity limits; prevent unbounded filters/sorts, mass assignment, N+1 access and cross-tenant cache/data leakage. Test anonymous, forbidden, invalid, duplicate, oversized and abuse cases. Client route guards never replace server authorization.
 
 ## UX and performance

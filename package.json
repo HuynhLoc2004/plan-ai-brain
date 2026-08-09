@@ -9,7 +9,7 @@
   "scripts": {
     "postinstall": "node ./bin/postinstall.mjs",
     "test": "node --test",
-    "check": "node --check ./bin/plan-ai.mjs && node --check ./lib/cli.mjs && node --check ./lib/scanner.mjs",
+    "check": "node --check ./bin/plan-ai.mjs && node --check ./lib/cli.mjs && node --check ./lib/scanner.mjs && node --check ./lib/templates.mjs && node --input-type=module -e \"import('./lib/templates.mjs')\"",
     "pack:check": "npm pack --dry-run --cache ./.npm-cache"
   },
   "files": [
