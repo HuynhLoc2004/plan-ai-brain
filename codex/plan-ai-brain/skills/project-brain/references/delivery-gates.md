@@ -14,6 +14,8 @@ Threat-model assets, actors, trust boundaries and abuse cases. Verify server-sid
 
 Use structured allowlisted logging with redaction for secrets, tokens, cookies, authorization headers, passwords and sensitive user data. Never log complete environment variables or request bodies by default. Keep privileged keys server-side; when clients require direct access, issue short-lived scoped credentials.
 
+For each API endpoint, record actor/authentication, allowed roles, resource ownership, input/output schema, pagination bounds, rate limit, idempotency needs and audit event. Enforce object- and function-level authorization on the server for every request. Use parameterized queries/ORM binding, query timeouts and complexity limits; prevent unbounded filters/sorts, mass assignment, N+1 access and cross-tenant cache/data leakage. Test anonymous, forbidden, invalid, duplicate, oversized and abuse cases. Client route guards never replace server authorization.
+
 ## UX and performance
 
 Derive an original concept from product meaning, then define tokens and component states. Validate keyboard, touch, focus, contrast, screen readers, reduced motion, loading/error/empty states and localization. Budget JavaScript, images, fonts, layout shifts and interaction latency. Progressive-enhance costly 3D or motion with a stable fast fallback.

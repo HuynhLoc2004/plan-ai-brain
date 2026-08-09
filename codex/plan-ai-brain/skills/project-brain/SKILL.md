@@ -39,6 +39,8 @@ For an existing project, start from `CODEBASE.md`, manifests, routes and the nar
 
 For a large repository, follow feature memory → relevant route/entry → direct imports → tests. Expand one dependency layer at a time only if saved evidence is insufficient. After verifying a stable module responsibility, contract or flow, write a concise summary to the feature file or ARCHITECTURE so future sessions do not rediscover it. Run `doctor` first and rescan only when its fingerprint is stale.
 
+Use CODEBASE's detected work surface and the contributor's assigned task to select exactly one reading lane. Frontend: page/feature route → used components/hooks → client contract → styles/assets → focused UI test. Backend: route/controller → authorization and input schema → service/use-case → repository/query/schema → focused integration test. Full-stack: user journey → UI → client contract → server route → service/data boundary → one critical-path test. Cross lanes only at a verified interface or failing test and record why before expanding context.
+
 For a new project, elicit the problem, users, outcomes, scale, markets, constraints and non-goals. Ask only questions that materially change the plan. Recommend a default with trade-offs when the user is unsure. Update `PROJECT.md` after each answer.
 
 If the user has no strong idea, propose three differentiated directions. For each, state the target user, painful problem, distinctive hook, acquisition/retention loop, monetization possibility, smallest validation experiment and primary risk. Prefer useful product loops over generic feature lists or dark patterns.
@@ -75,6 +77,7 @@ Keep real `.env*` local and commit only safe `.env.example` names/placeholders. 
 - Keep secrets out of prompts, Markdown, Git, logs and client bundles. Use environment validation and a secret manager.
 - Redact credentials, authorization/cookie headers, tokens, passwords and sensitive user data from logs and errors. Never dump environment variables or request bodies by default; no private key belongs in a browser bundle.
 - Make authorization server-side and deny by default. Validate inputs, bind database parameters, encode outputs, rate-limit abuse paths, sign and deduplicate webhooks.
+- For every API, identify actor, authentication, role/permission and resource ownership; enforce object- and function-level authorization server-side. Bound pagination/filter/sort, parameterize queries, prevent N+1, set query/request limits and timeouts, isolate tenant/cache keys, return safe errors, and test forbidden/invalid/abuse paths. Frontend guards are UX only, never authorization.
 - Keep admin-managed business content dynamic through authenticated APIs and validated data models. Do not turn every constant into a database record.
 - Add cache, queues, search, realtime, payments or distributed infrastructure only when requirements justify them; record cost, failure modes and invalidation/rollback.
 - For growth, define measurable thresholds and a simple first design. Propose indexing, CDN/cache, queues, partitioning, search or realtime only when the expected load shape warrants them.

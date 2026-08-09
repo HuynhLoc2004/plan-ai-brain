@@ -4,6 +4,7 @@ import fs from 'node:fs/promises';
 import os from 'node:os';
 import path from 'node:path';
 import { spawnSync } from 'node:child_process';
+import { scanProject, renderCodebase } from '../lib/scanner.mjs';
 
 const cli = path.resolve('bin/plan-ai.mjs');
 
@@ -25,6 +26,10 @@ test('initializes and indexes an existing project without indexing secrets', asy
   assert.match(map, /src\/pages\/home\.tsx/);
   assert.match(map, /imports=\.\.\/services\/api/);
   assert.match(map, /High-signal module index \(60\/122 source files sampled\)/);
+  assert.match(map, /Detected work surface: frontend/);
+  assert.match(map, /Frontend task: feature\/page route/);
+  assert.match(map, /Backend task: API route\/controller/);
+  assert.match(map, /Cross into another lane only at a verified interface/);
   assert.ok(map.length < 30000, `CODEBASE.md unexpectedly large: ${map.length}`);
   assert.doesNotMatch(map, /\.env|never-index/);
   assert.match(await fs.readFile(path.join(root,'.ai-brain','CURRENT.md'),'utf8'), /Contributor: Loc/);
@@ -147,4 +152,22 @@ test('initializes a new project in noninteractive mode', async (t) => {
   assert.match(current, /Branch: TBD/);
   const agents = await fs.readFile(path.join(root,'AGENTS.md'),'utf8');
   assert.match(agents, /new empty project[\s\S]*do not create a feature branch yet/i);
+});
+
+test('detects backend and full-stack reading surfaces from local metadata', async (t) => {
+  const root = await fs.mkdtemp(path.join(os.tmpdir(), 'plan-ai-surfaces-'));
+  t.after(() => fs.rm(root, { recursive: true, force: true }));
+  await fs.mkdir(path.join(root, 'src', 'server'), { recursive: true });
+  await fs.writeFile(path.join(root, 'src', 'server', 'main.ts'), "import express from 'express'; export const app = express();");
+  await fs.writeFile(path.join(root, 'package.json'), JSON.stringify({ dependencies: { express: '1.0.0' } }));
+  let scan = await scanProject(root);
+  assert.equal(scan.surfaces.role, 'backend');
+  assert.match(renderCodebase(scan), /authorization \+ input schema/);
+
+  await fs.mkdir(path.join(root, 'src', 'pages'), { recursive: true });
+  await fs.writeFile(path.join(root, 'src', 'pages', 'home.tsx'), "import React from 'react'; export default function Home() {}");
+  await fs.writeFile(path.join(root, 'package.json'), JSON.stringify({ dependencies: { express: '1.0.0', react: '1.0.0' } }));
+  scan = await scanProject(root);
+  assert.equal(scan.surfaces.role, 'full-stack');
+  assert.match(renderCodebase(scan), /Full-stack task: user journey/);
 });
