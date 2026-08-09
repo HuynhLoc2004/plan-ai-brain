@@ -8,6 +8,15 @@ import { scanProject, renderCodebase } from '../lib/scanner.mjs';
 
 const cli = path.resolve('bin/plan-ai.mjs');
 
+test('keeps the always-loaded Codex skill within its token-oriented word budget', async () => {
+  const skill = await fs.readFile(path.resolve('codex/plan-ai-brain/skills/project-brain/SKILL.md'), 'utf8');
+  const words = skill.trim().split(/\s+/).length;
+  assert.ok(words <= 1800, `Project Brain core is too verbose: ${words} words`);
+  assert.match(skill, /Load detailed guidance selectively/);
+  assert.match(skill, /load experience-design/);
+  assert.match(skill, /load delivery-gates/);
+});
+
 test('initializes and indexes an existing project without indexing secrets', async (t) => {
   const root = await fs.mkdtemp(path.join(os.tmpdir(), 'plan-ai-'));
   t.after(() => fs.rm(root, { recursive: true, force: true }));
