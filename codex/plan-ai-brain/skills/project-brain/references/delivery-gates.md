@@ -35,3 +35,12 @@ Select gates by detected surface. Frontend: focused unit/component tests, critic
 Reuse the project's API test stack. Postman collections are useful for onboarding/manual verification; sanitize examples and environment templates, and use Newman only when repeatable CLI/CI execution is valuable. Native integration/contract tests remain preferable for code-coupled assertions. Never store real tokens, cookies, keys or credentialed URLs in collections/reports.
 
 Minimize deploy cost without destabilizing the project: preserve the established architecture, remove dev/test/cache/AI-memory/debug artifacts from production, install production dependencies only, optimize static assets and measure artifact/image size and cold start. Prefer a single deployable and managed platform services until scale/reliability evidence requires more. If containers are justified, use reproducible multi-stage builds, a minimal supported runtime, non-root execution, health checks and runtime secret injection. Record provider assumptions, recurring-cost drivers and rollback; do not introduce Docker, queues, clusters or microservices solely for fashion or speculative savings.
+
+## Environment ladder
+
+- **Local/isolated test services**: fast unit/component/integration, API collections and destructive edge cases using disposable or test-only data. Start with localhost; use containers/emulators only when parity or dependencies justify them.
+- **Preview/ephemeral**: production artifact per branch/PR for route/API smoke, UI review, asset paths, cookies, CORS/TLS and integration with sandbox providers.
+- **Staging**: add only when migration rehearsal, external integrations, production-like topology/data shape, performance/security checks or release risk justify its cost. Keep separate accounts, data and secrets.
+- **Production**: health/readiness, read-only or synthetic canary and minimal reversible smoke after deploy. Never run destructive tests, resets/seeds, broad load/security scans or mutate real users/orders/payments.
+
+A small low-risk app may use local + preview + production smoke. Regulated, migration-heavy, payment or high-risk systems normally need staging. For each environment record base URL, data isolation, secret source, commands, promotion/rollback criteria and evidence without values. Mobile/LAN localhost testing requires an explicit safe bind/firewall decision; short-lived authenticated tunnels may be used when justified, but never expose admin/database ports or production credentials.
