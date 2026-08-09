@@ -11,7 +11,7 @@ if (!target || target === packageRoot || process.env.PLAN_AI_NO_AUTO_INIT === '1
   console.log('Plan AI Brain: run `npx plan-ai-brain` in your project to initialize.');
 } else {
   try {
-    await run(['init', '--root', target, '--yes']);
+    await run(['upgrade', '--root', target, '--yes']);
     console.log('Plan AI Brain is ready. Start a new AI task and send `1`.');
   } catch (error) {
     console.warn(`Plan AI Brain auto-init skipped: ${error.message}`);

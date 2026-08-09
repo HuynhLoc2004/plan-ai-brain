@@ -3,6 +3,7 @@ import assert from 'node:assert/strict';
 import fs from 'node:fs/promises';
 import os from 'node:os';
 import path from 'node:path';
+import crypto from 'node:crypto';
 import { spawnSync } from 'node:child_process';
 import { scanProject, renderCodebase } from '../lib/scanner.mjs';
 
@@ -136,9 +137,29 @@ test('initializes and indexes an existing project without indexing secrets', asy
   assert.match(await fs.readFile(path.join(root,'.ai-brain','PREFERENCES.md'),'utf8'), /Confirmed: keep this learned preference/);
   assert.equal(await fileExists(path.join(root,'CLAUDE.md')), false);
 
+  const managedFile = path.join(root,'.ai-brain','MANAGED.json');
+  const codexSkill = path.join(root,'.agents','skills','project-brain','SKILL.md');
+  const managed = JSON.parse(await fs.readFile(managedFile, 'utf8'));
+  assert.match(managed.packageVersion, /^\d+\.\d+\.\d+/);
+  const legacyManaged = '# old package-managed adapter\n';
+  await fs.writeFile(codexSkill, legacyManaged);
+  managed.adapters['.agents/skills/project-brain/SKILL.md'] = crypto.createHash('sha256').update(legacyManaged).digest('hex');
+  await fs.writeFile(managedFile, `${JSON.stringify(managed, null, 2)}\n`);
+  const upgraded = spawnSync(process.execPath, [cli, 'upgrade', '--root', root], { encoding: 'utf8' });
+  assert.equal(upgraded.status, 0, upgraded.stderr);
+  assert.match(upgraded.stdout, /Refreshed 1 managed adapter/);
+  assert.doesNotMatch(await fs.readFile(codexSkill, 'utf8'), /old package-managed adapter/);
+
+  await fs.appendFile(codexSkill, '\n# user customization\n');
+  const preserved = spawnSync(process.execPath, [cli, 'upgrade', '--root', root], { encoding: 'utf8' });
+  assert.equal(preserved.status, 0, preserved.stderr);
+  assert.match(preserved.stdout, /Preserved 1 user-edited adapter/);
+  assert.match(await fs.readFile(codexSkill, 'utf8'), /user customization/);
+
   const switched = spawnSync(process.execPath, [cli, 'configure', '--root', root, '--ai', 'claude', '--model', 'claude-test'], { encoding: 'utf8' });
   assert.equal(switched.status, 0, switched.stderr);
-  assert.equal(await fileExists(path.join(root,'.agents','skills','project-brain','SKILL.md')), false);
+  assert.equal(await fileExists(path.join(root,'.agents','skills','project-brain','SKILL.md')), true);
+  assert.match(await fs.readFile(path.join(root,'.agents','skills','project-brain','SKILL.md'),'utf8'), /user customization/);
   assert.equal(await fileExists(path.join(root,'CLAUDE.md')), true);
   assert.equal(await fileExists(path.join(root,'.claude','skills','project-brain','SKILL.md')), true);
   assert.doesNotMatch(await fs.readFile(path.join(root,'.claude','skills','project-brain','SKILL.md'),'utf8'), /\.agents\/skills/);
@@ -157,6 +178,7 @@ test('postinstall bootstraps the install target so message 1 has meaning', async
   assert.match(result.stdout, /Start a new AI task and send `1`/);
   assert.equal(await fileExists(path.join(root, 'CLAUDE.md')), false);
   assert.equal(await fileExists(path.join(root, '.agents', 'skills', 'project-brain', 'SKILL.md')), false);
+  assert.equal(await fileExists(path.join(root, '.ai-brain', 'MANAGED.json')), true);
 });
 
 test('privacy untracks private AI and env files without deleting local copies', async (t) => {

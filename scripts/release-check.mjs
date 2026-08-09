@@ -40,6 +40,8 @@ try {
   assert.match(doctor.stdout, /OK project brain/);
   run(process.execPath, [installedCli, 'configure', '--root', fixture, '--ai', 'codex', '--model', 'release-smoke'], fixture);
   await fs.access(path.join(fixture, '.agents/skills/project-brain/SKILL.md'));
+  await fs.access(path.join(fixture, '.ai-brain/MANAGED.json'));
+  run(process.execPath, [installedCli, 'upgrade', '--root', fixture], fixture);
   assert.equal(await exists(path.join(fixture, 'CLAUDE.md')), false);
   assert.match(await fs.readFile(path.join(fixture, '.gitignore'), 'utf8'), /\.ai-brain\//);
   assert.match(await fs.readFile(path.join(fixture, '.dockerignore'), 'utf8'), /\.ai-brain/);

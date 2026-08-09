@@ -69,6 +69,7 @@ Lệnh trên chỉ bỏ file private khỏi Git index, không xóa bản local. 
 ```bash
 npx plan-ai-brain init
 npx plan-ai-brain configure --ai codex --model "your-model"
+npx plan-ai-brain upgrade
 npx plan-ai-brain sync
 npx plan-ai-brain status
 npx plan-ai-brain doctor
@@ -79,6 +80,7 @@ npx plan-ai-brain privacy --untrack
 |---|---|
 | `init` | Khởi tạo hoặc bổ sung những file memory còn thiếu |
 | `configure` | Chọn `codex`, `claude`, `gemini`, `copilot` hoặc `other`; chỉ cài adapter đã chọn |
+| `upgrade` | Cập nhật runtime/adapter do package quản lý, giữ nguyên memory và adapter người dùng đã chỉnh |
 | `sync` | Làm mới bản đồ code sau thay đổi cấu trúc đáng kể |
 | `status` | Hiển thị feature, branch và bước tiếp tục hiện tại |
 | `doctor` | Kiểm tra memory bắt buộc và độ mới của code map |
@@ -103,6 +105,7 @@ Người dùng cập nhật bản mới nhất bằng:
 
 ```bash
 npm install --save-dev plan-ai-brain@latest
+npx plan-ai-brain upgrade
 npx plan-ai-brain sync
 npx plan-ai-brain doctor
 ```
