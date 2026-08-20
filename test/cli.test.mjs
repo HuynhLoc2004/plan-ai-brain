@@ -17,6 +17,7 @@ test('keeps the always-loaded Codex skill within its token-oriented word budget'
   assert.match(skill, /load experience-design/);
   assert.match(skill, /load delivery-gates/);
   assert.match(skill, /dynamic-admin\.md/);
+  assert.match(skill, /Never let the AI merge into `develop`\/`main`/);
   const dynamicAdmin = await fs.readFile(path.resolve('codex/plan-ai-brain/skills/project-brain/references/dynamic-admin.md'), 'utf8');
   assert.match(dynamicAdmin, /Recommend one maintained, typed stack/);
   assert.match(dynamicAdmin, /Admins may compose allowlisted block types/);
@@ -113,6 +114,7 @@ test('initializes and indexes an existing project without indexing secrets', asy
   assert.match(dockerignore, /\*\*\/\.env\.\*/);
   assert.match(await fs.readFile(path.join(root,'AGENTS.md'),'utf8'), /message is exactly `1`/);
   assert.match(await fs.readFile(path.join(root,'AGENTS.md'),'utf8'), /trace gate before any substantive answer or action/);
+  assert.match(await fs.readFile(path.join(root,'AGENTS.md'),'utf8'), /Never let AI approve\/merge into `develop`\/`main`/);
   assert.match(await fs.readFile(path.join(root,'AGENTS.md'),'utf8'), /NEW_EMPTY, EXISTING_CODE, READY_TO_BUILD or BRAIN_SOURCE/);
   assert.match(await fs.readFile(path.join(root,'AGENTS.md'),'utf8'), /missing remote is optional context/i);
   assert.match(await fs.readFile(path.join(root,'AGENTS.md'),'utf8'), /Never request, echo, inspect, store or paste the real value/);
@@ -120,6 +122,15 @@ test('initializes and indexes an existing project without indexing secrets', asy
   assert.match(await fs.readFile(path.join(root,'.ai-brain','INDEX.md'),'utf8'), /at most three choices/);
   assert.match(await fs.readFile(path.join(root,'.ai-brain','IDEAS.md'),'utf8'), /acquisition\/retention loop/);
   assert.match(await fs.readFile(path.join(root,'.ai-brain','GIT.md'),'utf8'), /release PR.*develop/s);
+  const gitPolicy = await fs.readFile(path.join(root,'.ai-brain','GIT.md'),'utf8');
+  assert.match(gitPolicy, /do not self-approve or merge/);
+  assert.match(gitPolicy, /preview evidence or exact blocker/);
+  const workflow = await fs.readFile(path.resolve('codex/plan-ai-brain/skills/project-brain/references/workflow.md'), 'utf8');
+  assert.match(workflow, /Every accepted implementation, fix or refactor gets one owner and a new/);
+  assert.match(workflow, /one versioned contract/);
+  assert.match(workflow, /Bug and improvement loop/);
+  assert.match(workflow, /Preview and hidden-risk gate/);
+  assert.match(workflow, /Only an authorized lead\/reviewer/);
 
   const doctor = spawnSync(process.execPath, [cli, 'doctor', '--root', root], { encoding: 'utf8' });
   assert.equal(doctor.status, 0, doctor.stderr);
