@@ -6,7 +6,7 @@ Inspect manifests, lockfiles, runtime-version files and required services. Prefe
 
 ## Architecture
 
-Choose the simplest design meeting verified scale, reliability, team and cost constraints. Separate user-facing, admin and privileged service boundaries. Define schemas, API errors, pagination, idempotency, migration and rollback. Cache requires ownership, TTL/invalidation and stale behavior; queues require retries, backoff, idempotency and dead-letter handling.
+Choose the simplest design meeting verified scale, reliability, team and cost constraints. Separate user-facing, admin and privileged service boundaries. Define schemas, API errors, pagination, idempotency, migration and rollback. Cache requires ownership, TTL/invalidation and stale behavior; queues require retries, backoff, idempotency and dead-letter handling. Distinguish verified production/integration data from fixtures, seeds, mocks and placeholders in UI, tests and reports. Never present generated/demo data as real or claim a live integration without provenance and evidence; fail safely or label the state when the source is unavailable.
 
 ## Security
 
@@ -19,6 +19,8 @@ For a new integration secret, add only the canonical variable name, safe placeho
 Assume all browser-delivered HTML, JavaScript, source maps, requests/responses and Web Storage are observable in DevTools. After a production build, inspect bundles/source maps, Network payloads/headers and local/session storage for privileged API keys, server secrets, internal credentials, stack traces and sensitive debug data. Explicitly classify unavoidable public client identifiers and restrict them by origin, scope, quota and provider policy. Prefer httpOnly secure same-site session cookies or short-lived scoped credentials; never ship privileged service keys.
 
 For each API endpoint, record actor/authentication, allowed roles, resource ownership, input/output schema, pagination bounds, rate limit, idempotency needs and audit event. Enforce object- and function-level authorization on the server for every request. Use parameterized queries/ORM binding, query timeouts and complexity limits; prevent unbounded filters/sorts, mass assignment, N+1 access and cross-tenant cache/data leakage. Test anonymous, forbidden, invalid, duplicate, oversized and abuse cases. Client route guards never replace server authorization.
+
+Treat client/server caches, persisted stores, service workers and query caches as authorization boundaries. Key private entries by tenant + actor/session + permission/version and relevant locale; never use an unscoped URL as the sole key for personalized data. On logout, revocation or account/tenant switch, cancel in-flight requests, clear memory/persisted private state and user-specific service-worker entries, reset stores, then refetch under the new identity. Prevent stale-tab and late-response races. Test A → logout → B on a shared browser and assert B cannot observe A in UI, storage, cache, history restoration or network responses. Prefer namespace/index deletion over scanning an entire cache.
 
 ## UX and performance
 
