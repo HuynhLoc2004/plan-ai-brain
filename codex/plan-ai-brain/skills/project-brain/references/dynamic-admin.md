@@ -24,10 +24,12 @@ Keep component implementations, schemas, authorization policy, permission defini
 - Draft → preview → review → publish/schedule → unpublish lifecycle where editorial risk warrants it.
 - Version history and rollback; audit actor, action, timestamp and safe diff. Define retention.
 - Deny-by-default RBAC plus tenant/resource ownership on every admin read/write action. Separate content editing, publishing, user administration and analytics permissions.
-- Safe media pipeline: authenticated upload, type/size/dimension checks, generated variants, metadata/alt text, object authorization and cleanup.
+- Safe media pipeline: authenticated upload/library selection, type/size/dimension/malware checks, crop/focal point and responsive variants, locale-specific alt/caption, owner/source/license/consent/attribution/expiry metadata, object authorization, draft/publish state, usage references and cleanup.
 - Sanitize rich text and embeds against stored XSS; encode output and enforce CSP where applicable.
 
 Expose published content through bounded public read APIs or server rendering. Expose writes only through authenticated admin contracts with schema validation, optimistic concurrency/version checks and idempotency where retries matter. Add pagination/filter/sort bounds, transaction rules, migration/rollback and cache invalidation. Preview must bypass published caches without exposing drafts.
+
+Admins choose approved media; the application must not silently call an image generator or replace an asset. Preserve version history and rollback, block deletion while referenced or provide an explicit replacement flow, and audit upload/edit/publish/archive. Enforce license/consent expiry and takedown where the domain requires it. Keep originals private when necessary, deliver optimized derivatives through signed or public URLs according to access policy, and never expose storage/admin credentials.
 
 Analytics should answer accepted product/operations questions with a versioned event taxonomy, consent, data minimization and retention—not collect everything. Admin dashboards must state metric definition, timezone and freshness.
 
