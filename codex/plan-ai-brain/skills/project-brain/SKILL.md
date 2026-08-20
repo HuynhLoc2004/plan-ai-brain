@@ -92,3 +92,4 @@ Keep AI memory/adapters local and outside Git/Docker; run privacy untrack if nee
 - For greenfield stack selection or admin-managed pages/content, read [dynamic-admin.md](references/dynamic-admin.md).
 - For task budgeting, Vietnamese logs and report-ready diagrams, read [task-reporting.md](references/task-reporting.md).
 - For UI concept, motion/3D, library selection, asset integrity and visual QA, read [experience-design.md](references/experience-design.md) only on UI tasks.
+- For sanitized cross-project learning or Plan AI/npm improvement, read [learning-promotion.md](references/learning-promotion.md); never move project-private memory into the package.

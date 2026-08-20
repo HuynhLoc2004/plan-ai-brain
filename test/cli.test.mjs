@@ -19,6 +19,7 @@ test('keeps the always-loaded Codex skill within its token-oriented word budget'
   assert.match(skill, /dynamic-admin\.md/);
   assert.match(skill, /Never let the AI merge into `develop`\/`main`/);
   assert.match(skill, /fixtures or placeholders must never masquerade as real data/);
+  assert.match(skill, /learning-promotion\.md/);
   const dynamicAdmin = await fs.readFile(path.resolve('codex/plan-ai-brain/skills/project-brain/references/dynamic-admin.md'), 'utf8');
   assert.match(dynamicAdmin, /Recommend one maintained, typed stack/);
   assert.match(dynamicAdmin, /Admins may compose allowlisted block types/);
@@ -36,6 +37,9 @@ test('keeps the always-loaded Codex skill within its token-oriented word budget'
   assert.match(delivery, /Test A → logout → B/);
   assert.match(delivery, /Contextual policy and legal gate/);
   assert.match(delivery, /official primary sources/);
+  const learning = await fs.readFile(path.resolve('codex/plan-ai-brain/skills/project-brain/references/learning-promotion.md'), 'utf8');
+  assert.match(learning, /two materially different, independent contexts/);
+  assert.match(learning, /Never publish local memory, raw evidence or project artifacts/);
 });
 
 test('initializes and indexes an existing project without indexing secrets', async (t) => {
@@ -71,6 +75,7 @@ test('initializes and indexes an existing project without indexing secrets', asy
   assert.match(initialPreferences, /at most 20 active one-line bullets/);
   assert.match(initialPreferences, /same signal across at least two meaningful tasks/);
   assert.match(initialPreferences, /Learning is delta-only and user-controlled/);
+  assert.match(initialPreferences, /Cross-project learning is opt-in promotion/);
   await fs.appendFile(path.join(root,'.ai-brain','PREFERENCES.md'), '\n- Confirmed: keep this learned preference\n');
   assert.match(await fs.readFile(path.join(root,'AGENTS.md'),'utf8'), /Mặc định giao tiếp[\s\S]*Tiếng Việt/);
   const environment = await fs.readFile(path.join(root,'.ai-brain','ENVIRONMENT.md'),'utf8');
