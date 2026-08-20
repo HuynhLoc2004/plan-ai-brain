@@ -20,7 +20,26 @@ Use PREFERENCES as a small local owner model, not model training. Confirm explic
 
 ## Collaboration and Git
 
-Identify the contributor and current work before assigning a feature. Check TEAM for overlap. Use `develop` as the base and prefer `feat/<owner>/<feature>` or `fix/<owner>/<issue>`. Merge reviewed work into `develop`; promote `develop` to `main` only for a gated release. Update AI memory locally before every commit/push/PR/merge, but never stage, push or copy it into Docker; stage only product source and explicitly approved documentation. Recommend safe commands from actual repository state; never assume a clean worktree or advise destructive Git operations.
+Identify the contributor and current work before assigning a feature. Check TEAM/CURRENT, open PRs and changed paths for overlap. Every accepted implementation, fix or refactor gets one owner and a new `feat|fix|refactor/<owner>/<slug>` branch from current `develop`; discovery/idea discussion does not create a branch. A solo contributor follows the same trail so progress remains resumable.
+
+Before code, fetch and compare without modifying dirty work. Fast-forward a clean tracking `develop`, then claim the branch and record dependencies/contracts. For resumed work, compare commits/files with `origin/develop` since the checkpoint. If overlap or divergence exists, report commits, paths, owners and likely contract conflicts before integrating. Never pull over changes, reset/rebase shared history, force-push, auto-resolve by choosing one entire side, or hide conflict markers.
+
+Coordinate frontend/backend with one versioned contract: actors/auth/ownership, request/response/error schemas, status codes, pagination/filter rules, idempotency, event/cache behavior and loading/empty/error/permission states. Coordinate all UI through approved tokens/components/motion and responsive rules. Assign contract ownership and update consumers/tests together; do not let either side invent an undocumented shape or visual rule.
+
+After scoped quality and preview gates, update local memory, stage explicit product paths, commit, push only the work branch and open/update a PR into `develop`. The PR title states the outcome; its body includes problem/value, scope/non-scope, contracts/migrations, UI evidence when relevant, tests/commands, preview URL or reason unavailable, security/performance/accessibility risks, rollback and reviewer focus. The AI must stop at PR handoff. Only an authorized lead/reviewer may approve/merge into `develop`, promote to `main`, publish, tag or delete branches.
+
+## Bug and improvement loop
+
+1. Record environment/version and the smallest deterministic reproduction; preserve logs/screenshots without secrets.
+2. Add a failing automated test when practical, otherwise a repeatable evidence check.
+3. Trace root cause across the narrow task lane and shared contract; distinguish cause from symptom.
+4. Implement the smallest complete fix without unrelated redesign. Preserve API/data compatibility or document migration.
+5. Run regression, adjacent boundary, negative/security and performance checks proportional to risk.
+6. Improve prevention only where evidence supports it: validation, invariant, observability, test, UX recovery or documentation. Record residual risk and rollback.
+
+## Preview and hidden-risk gate
+
+Before PR handoff, exercise the production artifact in the smallest justified preview environment. Inspect console/runtime errors, network/API failures, source-map/secret exposure, hydration/deep-link/back-forward, loading/empty/error/permission/long-data states, responsive/touch/keyboard/accessibility, font/icon/image/media requests, performance/layout shift and FE-BE contract mismatches. Backend-only work uses API/runtime preview or isolated integration services; frontend uses representative routes/viewports; full-stack validates at least one real client-to-data journey. If preview cannot run, record the exact blocker, command and residual risk—never mark it passed.
 
 ## Existing-project evidence order
 

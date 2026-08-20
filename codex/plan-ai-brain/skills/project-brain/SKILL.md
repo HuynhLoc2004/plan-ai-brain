@@ -50,7 +50,7 @@ When information is sufficient for a safe next slice, say so and propose it. Let
 ## Plan and deliver a feature
 
 1. Create `.ai-brain/features/<slug>.md` from `_TEMPLATE.md`.
-2. Assign one owner and a collision-resistant feature branch; update TEAM and CURRENT.
+2. For accepted build/fix work, assign one owner and branch from current `develop`; update TEAM/CURRENT. Discovery does not branch.
 3. Define scope, non-scope, acceptance criteria, user flow, API/data contracts, threat notes, algorithm/complexity when relevant, tests and rollback.
 4. Implement the smallest complete vertical slice. Follow established architecture unless a recorded decision justifies change.
 5. Validate relevant tests, types, lint, build, responsive/accessibility states, security and performance.
@@ -72,7 +72,7 @@ Compare every new request with the saved plan. Record only its delta and update 
 
 Apply a trace gate before any substantive answer or action. If the request or an AI recommendation adds, changes, rejects or defers an idea, write its concise delta to `IDEAS.md` immediately with date, source, value/evidence, risk, recommendation and status. Mirror accepted scope to PROJECT/ROADMAP and the active feature; update an existing entry for clarifications instead of duplicating it. Never postpone this until task completion or leave the only copy in chat.
 
-Keep the brain trail local. Never stage/push AI Brain, provider adapters or AI instruction files, and exclude them from Docker context. Ensure managed `.gitignore`/`.dockerignore` blocks exist; if previously tracked, run `npx plan-ai-brain privacy --untrack` to remove only from the index. Use `develop` as the integration base, create owner-specific work branches from it, merge reviewed source back into `develop`, and promote `develop` to `main` only through an intentional release PR.
+Keep AI memory/adapters local and outside Git/Docker; run privacy untrack if needed. Work from `develop` on owner branches. After tests/preview, push only that branch and open a PR with scope, contracts, evidence and risks. Never let the AI merge into `develop`/`main`, publish/tag, delete branches or bypass lead review.
 
 ## Apply engineering guardrails
 
