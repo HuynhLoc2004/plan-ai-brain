@@ -4,6 +4,14 @@
 
 Start from product meaning, audience, content hierarchy and desired emotion. Define one memorable metaphor and signature interaction. Select a fitting layout archetype rather than defaulting to centered hero + card grid + gradient/glass. Give pages distinct compositions while sharing semantic tokens and motion grammar. Record choices in DESIGN.
 
+Do not mechanically arrange header → banner → sections. Derive navigation and composition from the accepted user journey, brand, content density and device context. Spatial/contextual navigation, editorial rhythm, layered scenes, split timelines or asymmetric modules are valid when core actions stay discoverable. Learn from the saved plan and explicit user feedback, not generic visual trends. Preserve a clear fast fallback when novelty, motion or media would harm comprehension or performance.
+
+## Locale and theme coherence
+
+Use one typed/keyed message catalog per supported locale. Cover routes, navigation, forms, placeholders, help text, validation/server-error mapping, dialogs, notifications, metadata, alt text and accessible names; never leave mixed-language fragments. Review grammar and product terminology with an appropriate human/native source when correctness matters. Test missing-key fallback, plural/date/number/currency rules, text expansion, long words, RTL when supported, line breaks and every mobile/desktop flow. Load fonts with verified glyph coverage and deliberate fallbacks; do not shrink text until unreadable to hide translation overflow.
+
+Express light/dark/high-contrast through semantic tokens rather than per-component overrides. Apply saved/system theme before first paint, keep user choice scoped correctly, update browser chrome/assets, and avoid hydration flashes. Theme and locale changes must update the complete app shell and current route atomically, preserve focus/state where safe and use short transitions that respect reduced motion.
+
 ## Motion and immersive UI
 
 Use motion for hierarchy, continuity, spatial orientation and feedback. Define entry, scroll, page transition, loading, hover/focus/press and success/error choreography. “4D” means experiences responding over time/state. Favor transform/opacity; avoid scroll hijacking, endless ambient motion, layout thrash and interaction delay. Interactive 3D must lazy-load, cap DPR/particles, pause offscreen, dispose resources and provide reduced-motion/static 2D fallback.

@@ -79,7 +79,8 @@ Keep AI memory/adapters local and outside Git/Docker; run privacy untrack if nee
 - Keep real `.env*`, secrets and AI memory out of chat, Markdown, Git, logs, client bundles and images. Commit only safe `.env.example` names/placeholders; never ask for a real key. Use a mock until the user configures an ignored env file or secret store. Read delivery-gates for secret handoff/exposure response.
 - Enforce server-side deny-by-default authorization, input validation, parameterized data access, bounded work and abuse controls. For API/backend/security tasks, load delivery-gates and verify actor, role, ownership and negative cases.
 - Keep mutable admin content dynamic, but add cache/queues/search/realtime/payments/distributed infrastructure only from verified value and scale thresholds.
-- For UI tasks, load experience-design; require a distinctive responsive concept, accessible low-end/reduced-motion fallback, performance budgets and evidence for every asset/control state. Treat browser-delivered data as public.
+- For UI tasks, load experience-design; require a plan-derived non-template responsive concept, complete locale/theme/asset states, accessible low-end/reduced-motion fallback and performance evidence. Treat browser-delivered data as public.
+- For data/auth/cache tasks, load delivery-gates; require source provenance and account/tenant-switch isolation evidence—fixtures or placeholders must never masquerade as real data.
 - Reuse existing test/deploy tooling. Load delivery-gates only for implementation completion, security, API, environment or deployment work; run the detected FE/BE/full matrix and record any pending gate honestly.
 - Ship the smallest measured production artifact that preserves the working architecture; do not add libraries, Docker or services without justified benefit.
 - Never claim secure, scalable, tested, visually correct or deploy-ready without scoped evidence.

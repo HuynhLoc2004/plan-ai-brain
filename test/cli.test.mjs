@@ -18,10 +18,18 @@ test('keeps the always-loaded Codex skill within its token-oriented word budget'
   assert.match(skill, /load delivery-gates/);
   assert.match(skill, /dynamic-admin\.md/);
   assert.match(skill, /Never let the AI merge into `develop`\/`main`/);
+  assert.match(skill, /fixtures or placeholders must never masquerade as real data/);
   const dynamicAdmin = await fs.readFile(path.resolve('codex/plan-ai-brain/skills/project-brain/references/dynamic-admin.md'), 'utf8');
   assert.match(dynamicAdmin, /Recommend one maintained, typed stack/);
   assert.match(dynamicAdmin, /Admins may compose allowlisted block types/);
   assert.match(dynamicAdmin, /Draft → preview → review → publish\/schedule/);
+  const experience = await fs.readFile(path.resolve('codex/plan-ai-brain/skills/project-brain/references/experience-design.md'), 'utf8');
+  assert.match(experience, /header → banner → sections/);
+  assert.match(experience, /one typed\/keyed message catalog/);
+  assert.match(experience, /Apply saved\/system theme before first paint/);
+  const delivery = await fs.readFile(path.resolve('codex/plan-ai-brain/skills/project-brain/references/delivery-gates.md'), 'utf8');
+  assert.match(delivery, /Never present generated\/demo data as real/);
+  assert.match(delivery, /Test A → logout → B/);
 });
 
 test('initializes and indexes an existing project without indexing secrets', async (t) => {
@@ -96,6 +104,8 @@ test('initializes and indexes an existing project without indexing secrets', asy
   const quality = await fs.readFile(path.join(root,'.ai-brain','QUALITY.md'),'utf8');
   assert.match(quality, /Browser exposure evidence/);
   assert.match(quality, /Visual integrity evidence/);
+  assert.match(quality, /Identity isolation evidence/);
+  assert.match(quality, /Localization evidence/);
   assert.match(quality, /Adaptive completion matrix/);
   assert.match(quality, /sanitized Postman collection/);
   assert.match(quality, /Environment matrix/);
