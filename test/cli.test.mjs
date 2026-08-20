@@ -21,6 +21,16 @@ test('keeps the always-loaded Codex skill within its token-oriented word budget'
   assert.match(dynamicAdmin, /Recommend one maintained, typed stack/);
   assert.match(dynamicAdmin, /Admins may compose allowlisted block types/);
   assert.match(dynamicAdmin, /Draft → preview → review → publish\/schedule/);
+  const experienceDesign = await fs.readFile(path.resolve('codex/plan-ai-brain/skills/project-brain/references/experience-design.md'), 'utf8');
+  assert.match(experienceDesign, /traditional[\s\S]*cinematic[\s\S]*video-led[\s\S]*experimental\/spatial/);
+  assert.match(experienceDesign, /user journey\/feature → screen and data states/);
+  assert.match(experienceDesign, /Never block the primary action on video/);
+  assert.match(experienceDesign, /conventional recovery path/);
+  assert.match(experienceDesign, /Effect strategy catalog/);
+  assert.match(experienceDesign, /View Transitions[\s\S]*Motion[\s\S]*GSAP\/ScrollTrigger[\s\S]*Three\.js[\s\S]*Rive[\s\S]*Lottie/);
+  assert.match(experienceDesign, /Cross-device art direction/);
+  assert.match(experienceDesign, /visual consistency gate/);
+  assert.match(experienceDesign, /never let content configuration create arbitrary CSS\/JS/);
 });
 
 test('initializes and indexes an existing project without indexing secrets', async (t) => {
@@ -82,6 +92,14 @@ test('initializes and indexes an existing project without indexing secrets', asy
   assert.match(design, /reduced-motion\/static fallback/i);
   assert.match(design, /zero app-caused console errors/);
   assert.match(design, /visual-regression smoke coverage/);
+  assert.match(design, /Recommended creative mode and why/);
+  assert.match(design, /Function-to-experience plan/);
+  assert.match(design, /admin-owned content source/);
+  assert.match(design, /Never block a primary action on video/);
+  assert.match(design, /Visual constitution and responsive art direction/);
+  assert.match(design, /Never merely shrink desktop/);
+  assert.match(design, /Dynamic visual content/);
+  assert.match(design, /Never allow arbitrary CSS\/JavaScript/);
   const security = await fs.readFile(path.join(root,'.ai-brain','SECURITY.md'),'utf8');
   assert.match(security, /Browser exposure gate/);
   assert.match(security, /source maps, Network data and browser storage as public/);
