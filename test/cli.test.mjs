@@ -41,6 +41,10 @@ test('keeps the always-loaded Codex skill within its token-oriented word budget'
   assert.match(delivery, /Add a cache only for a measured/);
   assert.match(delivery, /Add a queue only when work may be asynchronous/);
   assert.match(delivery, /reject unused imports\/variables\/parameters\/functions/);
+  assert.match(delivery, /Database query, security and recovery contract/);
+  assert.match(delivery, /Parameters do not protect identifiers/);
+  assert.match(delivery, /Replication\/HA is not backup/);
+  assert.match(delivery, /restore into an isolated environment/);
   const learning = await fs.readFile(path.resolve('codex/plan-ai-brain/skills/project-brain/references/learning-promotion.md'), 'utf8');
   assert.match(learning, /two materially different, independent contexts/);
   assert.match(learning, /Never publish local memory, raw evidence or project artifacts/);
@@ -112,10 +116,12 @@ test('initializes and indexes an existing project without indexing secrets', asy
   assert.match(security, /source maps, Network data and browser storage as public/);
   assert.match(security, /stored XSS/);
   assert.match(security, /Never claim legal compliance from a generic template/);
+  assert.match(security, /least-privilege identities, tenant\/RLS boundaries/);
   const architecture = await fs.readFile(path.join(root,'.ai-brain','ARCHITECTURE.md'),'utf8');
   assert.match(architecture, /allowlisted page blocks/);
   assert.match(architecture, /version history\/rollback/);
   assert.match(architecture, /never arbitrary HTML\/JavaScript\/queries/);
+  assert.match(architecture, /Bind values; map identifiers\/sort\/operators/);
   const project = await fs.readFile(path.join(root,'.ai-brain','PROJECT.md'),'utf8');
   assert.match(project, /admin ownership matrix/);
   assert.match(project, /Media is human\/brand-authored by default/);
@@ -127,6 +133,8 @@ test('initializes and indexes an existing project without indexing secrets', asy
   assert.match(quality, /Localization evidence/);
   assert.match(quality, /Backend performance evidence/);
   assert.match(quality, /Code hygiene evidence/);
+  assert.match(quality, /Database evidence/);
+  assert.match(quality, /Recovery evidence/);
   assert.match(quality, /Adaptive completion matrix/);
   assert.match(quality, /sanitized Postman collection/);
   assert.match(quality, /Environment matrix/);
@@ -137,6 +145,7 @@ test('initializes and indexes an existing project without indexing secrets', asy
   assert.match(deployment, /speculative savings/);
   assert.match(deployment, /local \+ preview \+ production smoke/);
   assert.match(deployment, /Never publish local admin\/database ports/);
+  assert.match(deployment, /Database recovery matrix/);
   const gitignore = await fs.readFile(path.join(root,'.gitignore'),'utf8');
   assert.match(gitignore, /\.ai-brain\//);
   assert.match(gitignore, /!\*\*\/\.env\.example/);
