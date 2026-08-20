@@ -6,6 +6,8 @@ Start from product meaning, audience, content hierarchy and desired emotion. Def
 
 Do not mechanically arrange header → banner → sections. Derive navigation and composition from the accepted user journey, brand, content density and device context. Spatial/contextual navigation, editorial rhythm, layered scenes, split timelines or asymmetric modules are valid when core actions stay discoverable. Learn from the saved plan and explicit user feedback, not generic visual trends. Preserve a clear fast fallback when novelty, motion or media would harm comprehension or performance.
 
+Default to human/brand-authored photography, illustration, video and graphic systems supplied or selected through the product's media workflow. Do not generate images merely to fill space, and never bulk-fill a site with stylistically inconsistent synthetic imagery. Image generation is opt-in only after explicit user direction and must still pass source/rights, disclosure, brand and visual QA. Remove needless “AI-powered”, sparkle/robot motifs, prompt-like copy and generator badges when AI is not a user-facing feature; retain any attribution or synthetic-media disclosure required by platform, license, policy or law. Use intentional empty/abstract states while waiting for approved media rather than deceptive final-looking placeholders.
+
 ## Locale and theme coherence
 
 Use one typed/keyed message catalog per supported locale. Cover routes, navigation, forms, placeholders, help text, validation/server-error mapping, dialogs, notifications, metadata, alt text and accessible names; never leave mixed-language fragments. Review grammar and product terminology with an appropriate human/native source when correctness matters. Test missing-key fallback, plural/date/number/currency rules, text expansion, long words, RTL when supported, line breaks and every mobile/desktop flow. Load fonts with verified glyph coverage and deliberate fallbacks; do not shrink text until unreadable to hide translation overflow.
@@ -23,6 +25,8 @@ Use native CSS/Web Animations for lightweight cases; Motion/Framer Motion for co
 ## Component and asset integrity
 
 Use a coherent SVG icon family instead of mixed icons/emoji. Validate image/icon/font paths, aspect ratios, alt text, loading/error fallbacks and theme variants. Test normal, hover, focus-visible, active, disabled, loading, success, error and empty states. Verify forms, keyboard order, touch targets, clipping/overflow, z-index/portals, focus traps, autofill and long/localized content.
+
+For each public media asset, verify owner/source, license or consent, allowed use/territory/expiry when relevant, editorial context, alt text, focal crop and responsive variants. Do not strip required attribution or provenance metadata. Reject watermarks, fake logos, malformed text/hands/faces, repeated stock clichés, mismatched perspective/lighting and assets that make the interface look machine-assembled.
 
 Run the production build and exercise every supported route, breakpoint and theme. Require zero app-caused console errors and zero failed font/icon/image requests. Confirm font MIME/CORS/preload/subsetting and fallback behavior; SVG `viewBox`, sizing, currentColor/theme and accessible names; asset base paths under nested routes/CDN; hydration and back/forward/deep-link behavior. Capture a representative visual-regression or screenshot smoke baseline for critical pages and component states.
 

@@ -23,13 +23,19 @@ test('keeps the always-loaded Codex skill within its token-oriented word budget'
   assert.match(dynamicAdmin, /Recommend one maintained, typed stack/);
   assert.match(dynamicAdmin, /Admins may compose allowlisted block types/);
   assert.match(dynamicAdmin, /Draft → preview → review → publish\/schedule/);
+  assert.match(dynamicAdmin, /owner\/source\/license\/consent\/attribution\/expiry metadata/);
+  assert.match(dynamicAdmin, /must not silently call an image generator/);
   const experience = await fs.readFile(path.resolve('codex/plan-ai-brain/skills/project-brain/references/experience-design.md'), 'utf8');
   assert.match(experience, /header → banner → sections/);
   assert.match(experience, /one typed\/keyed message catalog/);
   assert.match(experience, /Apply saved\/system theme before first paint/);
+  assert.match(experience, /Image generation is opt-in only/);
+  assert.match(experience, /Remove needless “AI-powered”/);
   const delivery = await fs.readFile(path.resolve('codex/plan-ai-brain/skills/project-brain/references/delivery-gates.md'), 'utf8');
   assert.match(delivery, /Never present generated\/demo data as real/);
   assert.match(delivery, /Test A → logout → B/);
+  assert.match(delivery, /Contextual policy and legal gate/);
+  assert.match(delivery, /official primary sources/);
 });
 
 test('initializes and indexes an existing project without indexing secrets', async (t) => {
@@ -64,6 +70,7 @@ test('initializes and indexes an existing project without indexing secrets', asy
   const initialPreferences = await fs.readFile(path.join(root,'.ai-brain','PREFERENCES.md'),'utf8');
   assert.match(initialPreferences, /at most 20 active one-line bullets/);
   assert.match(initialPreferences, /same signal across at least two meaningful tasks/);
+  assert.match(initialPreferences, /Learning is delta-only and user-controlled/);
   await fs.appendFile(path.join(root,'.ai-brain','PREFERENCES.md'), '\n- Confirmed: keep this learned preference\n');
   assert.match(await fs.readFile(path.join(root,'AGENTS.md'),'utf8'), /Mặc định giao tiếp[\s\S]*Tiếng Việt/);
   const environment = await fs.readFile(path.join(root,'.ai-brain','ENVIRONMENT.md'),'utf8');
@@ -95,12 +102,14 @@ test('initializes and indexes an existing project without indexing secrets', asy
   assert.match(security, /Browser exposure gate/);
   assert.match(security, /source maps, Network data and browser storage as public/);
   assert.match(security, /stored XSS/);
+  assert.match(security, /Never claim legal compliance from a generic template/);
   const architecture = await fs.readFile(path.join(root,'.ai-brain','ARCHITECTURE.md'),'utf8');
   assert.match(architecture, /allowlisted page blocks/);
   assert.match(architecture, /version history\/rollback/);
   assert.match(architecture, /never arbitrary HTML\/JavaScript\/queries/);
   const project = await fs.readFile(path.join(root,'.ai-brain','PROJECT.md'),'utf8');
   assert.match(project, /admin ownership matrix/);
+  assert.match(project, /Media is human\/brand-authored by default/);
   const quality = await fs.readFile(path.join(root,'.ai-brain','QUALITY.md'),'utf8');
   assert.match(quality, /Browser exposure evidence/);
   assert.match(quality, /Visual integrity evidence/);
