@@ -37,6 +37,10 @@ test('keeps the always-loaded Codex skill within its token-oriented word budget'
   assert.match(delivery, /Test A → logout → B/);
   assert.match(delivery, /Contextual policy and legal gate/);
   assert.match(delivery, /official primary sources/);
+  assert.match(delivery, /registered\/monthly\/daily\/concurrent users/);
+  assert.match(delivery, /Add a cache only for a measured/);
+  assert.match(delivery, /Add a queue only when work may be asynchronous/);
+  assert.match(delivery, /reject unused imports\/variables\/parameters\/functions/);
   const learning = await fs.readFile(path.resolve('codex/plan-ai-brain/skills/project-brain/references/learning-promotion.md'), 'utf8');
   assert.match(learning, /two materially different, independent contexts/);
   assert.match(learning, /Never publish local memory, raw evidence or project artifacts/);
@@ -115,11 +119,14 @@ test('initializes and indexes an existing project without indexing secrets', asy
   const project = await fs.readFile(path.join(root,'.ai-brain','PROJECT.md'),'utf8');
   assert.match(project, /admin ownership matrix/);
   assert.match(project, /Media is human\/brand-authored by default/);
+  assert.match(project, /Capacity\/SLO envelope/);
   const quality = await fs.readFile(path.join(root,'.ai-brain','QUALITY.md'),'utf8');
   assert.match(quality, /Browser exposure evidence/);
   assert.match(quality, /Visual integrity evidence/);
   assert.match(quality, /Identity isolation evidence/);
   assert.match(quality, /Localization evidence/);
+  assert.match(quality, /Backend performance evidence/);
+  assert.match(quality, /Code hygiene evidence/);
   assert.match(quality, /Adaptive completion matrix/);
   assert.match(quality, /sanitized Postman collection/);
   assert.match(quality, /Environment matrix/);
